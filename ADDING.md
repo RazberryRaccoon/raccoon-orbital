@@ -1,0 +1,58 @@
+# Adding something new to the design language
+
+For an AI that has just made a new element with Will in one of his projects. Adding it here means it only ever gets made once.
+
+## Before you start
+
+1. **Will decides.** Show him the element working first. Then ask, "Want me to add this to the design language?" One yes covers one element. It is not a yes to other changes.
+2. **You need a computer signed in to GitHub as RazberryRaccoon.** `gh auth status` tells you. Without that, don't try to work around it. Give Will a short description of the element and its finished code, so he can hand both to a Claude that has access.
+3. **This repository is public.** Leave out everything about the project the element came from: names, data, pictures, anything a client would recognize. Use plain example content.
+4. **It has to pass the six questions in section 13 of the guide.**
+
+## Pick the smallest way that works
+
+| What you made | Where it goes |
+|---|---|
+| A useful arrangement of parts that already exist (a calendar made of buttons, say) | An example in `parts.html`, and a line in section 13 of the guide. `ratkey.js` stays as it is |
+| A shape made of dots | `MODEL` in `ratkey.js`, and the list of built in shapes in section 8 |
+| A new part in or on the hull | `kinds.name` in `ratkey.js`. Copy the way `kinds.meter` or `kinds.gate` does it |
+| A new kind of opening | `inners.name` in `ratkey.js`, plus its name in `bays`. It then works inside a `swap` too |
+
+## Steps
+
+1. **Start from a fresh copy** in a temporary folder. Never edit the copy inside a project and send that back, because it may be old.
+
+   ```bash
+   git clone https://github.com/RazberryRaccoon/ratkey-ui.git && cd ratkey-ui
+   git config user.name "Will Ratkey"
+   git config user.email "238320958+RazberryRaccoon@users.noreply.github.com"
+   ```
+2. **Add the element.** Pages made with older versions must look and work the same, so don't rename, restyle or remove anything that is already here. If that seems necessary, ask Will.
+3. **Write it down in the guide,** or no other AI will find it: the table in section 6, how to write it in section 7 (or 8 for dots), and any new call or event in section 14.
+4. **Add it to `parts.html`** with a short example to copy.
+5. **Raise the version.** Something new raises the middle number (1.0.1 becomes 1.1.0). A repair raises the last one (1.0.1 becomes 1.0.2). Put yours in `NEW`, and this changes it everywhere it appears:
+
+   ```bash
+   NEW=1.1.0; OLD=$(sed -n "s/.*version:'\([0-9.]*\)'.*/\1/p" ratkey.js); echo "$OLD to $NEW"
+   perl -pi -e "s/\Q$OLD\E/$NEW/g" ratkey.js ratkey.css ratkey-design-guide.md
+   grep -cF "$NEW" ratkey.js ratkey.css ratkey-design-guide.md   # 2, 1 and 3
+   ```
+   Then add one line to the top of the list at the bottom of this page.
+6. **Check it** as section 15 of the guide says. Open `parts.html#rk-check` and `example.html#rk-check` through a local web server, wide and narrow, in light and in dark. Compare the older parts with the last version too.
+7. **Show Will** a picture of it in `parts.html`. Then upload it:
+
+   ```bash
+   git add -A && git commit -m "Add the calendar" && git tag "$NEW"
+   git push origin main "$NEW"
+   ```
+   If GitHub refuses because something newer is there, start again from a fresh copy. Never force it, and never move or delete a version that is already up.
+8. **Copy the new `ratkey.css` and `ratkey.js` into the project** you came from, and remove the version you made there by hand. Tell Will the new version number.
+
+Other projects keep the copy they have. To get the new element, they download the two files again.
+
+The showcase at ratkeyui.willratkey.com is separate code. Leave it alone unless Will asks.
+
+## Versions
+
+- **1.0.1** How to add new elements, and full version numbers in the files.
+- **1.0.0** The first version: every part in the showcase.
