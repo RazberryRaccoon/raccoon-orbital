@@ -1,35 +1,35 @@
-# The Ratkey design language
+# The Raccoon Orbital design language
 
-Version 1.0.4, December 2026. Live reference: https://ratkeyui.willratkey.com
+Version 2.0.0, December 2026. Live reference: https://raccoon-orbital.pages.dev
 
 **This guide is written for you, the AI that is about to design or build something in this style.** Follow it and the result will look like it came from the same workshop as everything else that uses it. It covers websites and apps first, then how to carry the same look into games, handheld software, images and anything else.
 
-**Anyone may use this, for any project, including paid work.** Will Ratkey made it, and it is free under the MIT License. If you are working for somebody else, read "Will" in this guide as the person you are working for. Put their name and their content on it: the word RATKEY in the examples is his name, not part of the style.
+**Anyone may use this, for any project, including paid work.** Will (RazberryRaccoon on GitHub) made it, and it is free under the MIT License. If you are working for somebody else, read "Will" in this guide as the person you are working for. Put their name and their content on it: the name Raccoon Orbital, the raccoon logo and the word ORBITAL in the examples are his, not part of the style.
 
 ---
 
 ## 1. Before you start
 
-**Everything lives at https://github.com/RazberryRaccoon/ratkey-ui.** The look comes from three files. You need all three.
+**Everything lives at https://github.com/RazberryRaccoon/raccoon-orbital.** The look comes from three files. You need all three.
 
 | File | What it is |
 |---|---|
-| `ratkey-design-guide.md` | This guide |
-| `ratkey.css` | Type, spacing and text styles |
-| `ratkey.js` | The working parts: it draws the panels, gaps, shadows and light, runs the dots, and turns plain HTML into the parts described below |
+| `orbital-design-guide.md` | This guide |
+| `orbital.css` | Type, spacing and text styles |
+| `orbital.js` | The working parts: it draws the panels, gaps, shadows and light, runs the dots, and turns plain HTML into the parts described below |
 
-1. **Get `ratkey.css` and `ratkey.js` first.** Take the first way that works for you:
+1. **Get `orbital.css` and `orbital.js` first.** Take the first way that works for you:
    - **You can run commands:** download both into the project and keep them there. A project with its own copy never changes by surprise when the design does.
 
      ```bash
-     curl -fsSLO https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ratkey.css
-     curl -fsSLO https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ratkey.js
+     curl -fsSLO https://raw.githubusercontent.com/RazberryRaccoon/raccoon-orbital/main/orbital.css
+     curl -fsSLO https://raw.githubusercontent.com/RazberryRaccoon/raccoon-orbital/main/orbital.js
      ```
    - **You can only write text:** link the page to these fixed addresses, in the same places as in section 4. It then works as one `index.html` with nothing else to download.
 
      ```html
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.4/ratkey.css">
-     <script src="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.4/ratkey.js"></script>
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RazberryRaccoon/raccoon-orbital@2.0.0/orbital.css">
+     <script src="https://cdn.jsdelivr.net/gh/RazberryRaccoon/raccoon-orbital@2.0.0/orbital.js"></script>
      ```
      Never link a page to `raw.githubusercontent.com`. Browsers refuse to run files from there.
    - **The page may not load outside files, or must be one single file:** paste both files into it with a script. Do not retype them.
@@ -61,7 +61,7 @@ The feeling: hard science fiction, tactile, exact, calm. Closer to a well-made i
 
 1. **Straight lines and 45 degree cuts only.** No rounded corners. The only round things are dials, the color wheel, the turntable and the dots.
 2. **Cut corners come in a pair: top left and bottom right.** Never all four, never just one. The cut carries on across the plate around it as a gap.
-3. **No borders, outlines, drop shadows, bevels, glass blur or gradients in your CSS.** `ratkey.js` works out every edge and shadow from the height of the plates.
+3. **No borders, outlines, drop shadows, bevels, glass blur or gradients in your CSS.** `orbital.js` works out every edge and shadow from the height of the plates.
 4. **Plates touch.** Layout grids have no gap and plates have no margin. The space between things is the gap the library draws.
 5. **One color per project, for both its paint and its light.** Everything else is ceramic, black glass or bare metal.
 6. **Paint is for the one thing that matters most in view.** Usually one painted part per section, never more than two.
@@ -86,7 +86,7 @@ The feeling: hard science fiction, tactile, exact, calm. Closer to a well-made i
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page title</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=Oxanium:wght@400..800&display=swap">
-<link rel="stylesheet" href="ratkey.css">
+<link rel="stylesheet" href="orbital.css">
 </head>
 <body>
 <header data-rk="bar">
@@ -110,7 +110,7 @@ The feeling: hard science fiction, tactile, exact, calm. Closer to a well-made i
 </section>
 </main>
 
-<script src="ratkey.js"></script>
+<script src="orbital.js"></script>
 </body>
 </html>
 ```
@@ -192,7 +192,7 @@ Vary the layout from hull to hull. If two in a row have the same shape, flip or 
 | Move something from here to there (upload, sync, export) | `transfer` |
 | Something serious that needs a deliberate hold | `gate` |
 | Pick the project color | `wheel` |
-| A list of actions, a question, a short message | `Ratkey.menu`, `Ratkey.ask`, `Ratkey.say` |
+| A list of actions, a question, a short message | `Orbital.menu`, `Orbital.ask`, `Orbital.say` |
 | A huge name or word | `decal` |
 | Pure play | `board` |
 
@@ -296,10 +296,10 @@ Views can be `window`, `screen`, `frame`, `drum`, `list`, `drawers`, `pages`, `f
 - The `span` in each row is the short value on the right. A name and its value share one line, and together they fit about 25 letters on a phone and 35 in a `list` 460px wide. A name that is too long gets cut, so make the list wide enough for the longest one.
 - `list` has a search box. `data-find="off"` removes it.
 - With no rows, a `drum` or `list` says "Nothing here yet", and a search with no match says "Nothing matches." `data-none` puts your own words there.
-- `drum` and `list` fire `rk:pick` with `{index, value, item}`. Change the rows later with `Ratkey.items('#ships', [['Luna 9','1966'], …])`.
+- `drum` and `list` fire `rk:pick` with `{index, value, item}`. Change the rows later with `Orbital.items('#ships', [['Luna 9','1966'], …])`.
   - `index` is the place in the whole list, even during a search. `value` is the name alone, or the row's `data-value`. `item` is `[name, note, value]`.
-  - A `drum` fires once, when it comes to rest, and not for the rows it passes. It also fires after `Ratkey.go` and `Ratkey.items`. A `list` fires only when someone picks a row.
-  - `Ratkey.items` keeps a `drum` at the same place in the list, and clears the pick in a `list`. To land on a certain row, call `Ratkey.go('#ships', 3)` right after it.
+  - A `drum` fires once, when it comes to rest, and not for the rows it passes. It also fires after `Orbital.go` and `Orbital.items`. A `list` fires only when someone picks a row.
+  - `Orbital.items` keeps a `drum` at the same place in the list, and clears the pick in a `list`. To land on a certain row, call `Orbital.go('#ships', 3)` right after it.
   - Rows are plain text, so what people type is safe to show.
 - `drawers` always has exactly one open.
 
@@ -319,7 +319,7 @@ The same rows work in both kinds, so you can offer both in a `swap`.
 ```
 
 - `form`: a line of light runs down past every answered row. When it is unbroken it reaches the button, and the button turns to paint. If something is missing, light shows where the line is broken. `data-need` is what it says there, both for an empty row and for a wrong answer, so word it for both: "Four digits, like 1994". Only rows marked `required` have to be filled in. An empty optional row counts as answered, so its light is on from the start.
-- After sending, the button says "Sent" and the answers stay. Pressing it again clears the form. To clear it yourself, call `Ratkey.reset('#new')`.
+- After sending, the button says "Sent" and the answers stay. Pressing it again clears the form. To clear it yourself, call `Orbital.reset('#new')`.
 - `terminal`: asks one question at a time on black glass. Add `data-ask="Who is this?"` to each row, and `data-done` to the form for the last line.
 - A `select` with up to four options becomes plates you press. With five or more it stays a normal dropdown, and its first option counts as the answer. If people have to choose, start it with `<option value="">Pick one</option>`. `data-seg` on the row keeps the plates for more than four short options.
 - Both fire `rk:submit` with `e.detail.data`. Nothing is sent anywhere unless you do it, or the form has an `action`.
@@ -339,7 +339,7 @@ document.querySelector('#hello').addEventListener('rk:submit', async e => {
 <progress data-rk="meter" value="35" max="100"></progress>
 ```
 
-Listen to normal `input` and `change` events. To change any of these from code: `Ratkey.value('#volume', 40)`.
+Listen to normal `input` and `change` events. To change any of these from code: `Orbital.value('#volume', 40)`.
 
 ### Text, one thought at a time
 
@@ -355,7 +355,7 @@ Two to six pages, under about 25 words each.
 <div data-rk="status" id="sync"><strong>Ready</strong><p>Nothing to do.</p></div>
 ```
 ```js
-Ratkey.status('#sync', 'work', 'Copying', '12 of 34 files');
+Orbital.status('#sync', 'work', 'Copying', '12 of 34 files');
 ```
 
 `data-state="off"` on the part sets how it starts.
@@ -387,7 +387,7 @@ Ratkey.status('#sync', 'work', 'Copying', '12 of 34 files');
 ### Markings and play
 
 ```html
-<div data-rk="decal">RATKEY</div>
+<div data-rk="decal">ORBITAL</div>
 <i data-rk="stripes"></i> <i data-rk="arrow"></i> <i data-rk="cross"></i>
 <div data-rk="board" data-dots="ball"></div>
 <div data-rk="wheel"></div>
@@ -423,9 +423,9 @@ What `data-do` can say depends on what it points to:
 | `drawers`, `pages`, `wheel` | a number, from 0 | |
 | anything else: `drum`, `list`, `form`, `screen`, `glass`, `plate`, `button` | | its outline lights up. Do the rest yourself on `rk:arrive` |
 
-From code: `await Ratkey.send(button, '#view')`. It resolves when the light arrives. It carries no `data-do`, so a window's dots flinch and keep their shape. Follow it with `Ratkey.dots('#view').show('mech')` to change them.
+From code: `await Orbital.send(button, '#view')`. It resolves when the light arrives. It carries no `data-do`, so a window's dots flinch and keep their shape. Follow it with `Orbital.dots('#view').show('mech')` to change them.
 
-Before you call anything on a part as the page opens, wait for the hull: `Ratkey.ready(() => { Ratkey.items('#ships', rows); })`. Code that runs from a click doesn't need this, and neither do `Ratkey.shape` and `Ratkey.picture`.
+Before you call anything on a part as the page opens, wait for the hull: `Orbital.ready(() => { Orbital.items('#ships', rows); })`. Code that runs from a click doesn't need this, and neither do `Orbital.shape` and `Orbital.picture`.
 
 **Never make real work wait for light.** Start saving, loading or deleting straight away. The light is there to show it.
 
@@ -440,12 +440,12 @@ Built in: `ship`, `mech`, `planet`, `handheld`, `gem`, `ball`, `ring`, `stars`, 
 `data-dots` is the shape a window starts with. `data-count` sets how many dots it has. The library picks 420 to 2,300 by size, so ask for more, such as `data-count="2300"`, when a detailed shape looks thin. People can turn the shape by dragging it, and `data-turn="off"` stops that.
 
 ```js
-Ratkey.dots('#view').show('mech');
+Orbital.dots('#view').show('mech');
 ```
 
 The others: `.say('Hello')` spells a word, `.wait()` makes a turning ring for work in progress, `.done()` a check mark, `.scatter()` drops them in a heap, and `.poke()` makes them flinch.
 
-If the first shape depends on saved data, leave out `data-dots` and call `.show()` inside `Ratkey.ready`. The window then opens with the right shape.
+If the first shape depends on saved data, leave out `data-dots` and call `.show()` inside `Orbital.ready`. The window then opens with the right shape.
 
 Screen readers skip the dots, so whatever they tell people should also be in the text.
 
@@ -453,22 +453,22 @@ Screen readers skip the dots, so whatever they tell people should also be in the
 
 ```js
 // box(x, y, z, width, height, depth, taper, accent): x, y, z is the middle of the box, taper narrows the top (.8) or widens it (1.2), accent = 1 uses the project color
-Ratkey.shape('cartridge', {
+Orbital.shape('cartridge', {
   faces: [
-    Ratkey.box(0, 0, 0, 1.1, 1.2, .16),
-    Ratkey.box(0, .1, .1, .8, .6, .04, 1, 1),
-    Ratkey.box(0, -.66, 0, .8, .14, .1)
+    Orbital.box(0, 0, 0, 1.1, 1.2, .16),
+    Orbital.box(0, .1, .1, .8, .6, .04, 1, 1),
+    Orbital.box(0, -.66, 0, .8, .14, .1)
   ],
   yaw: -.5, pitch: .3, scale: 1
 });
 // yaw turns it sideways and pitch tips it, in radians. Stay between -.6 and .6. scale 1 is normal, .8 to 1.1 is the useful range
 // or draw something flat on a canvas that is always 640 wide and 300 tall. The pen starts white. Fill or draw lines in 'white' for white dots and 'red' for the project color
-Ratkey.picture('bolt', (g, w, h) => { g.beginPath(); g.moveTo(340,20); g.lineTo(240,170); g.lineTo(320,170); g.lineTo(290,280); g.lineTo(410,120); g.lineTo(330,120); g.closePath(); g.fill(); });
+Orbital.picture('bolt', (g, w, h) => { g.beginPath(); g.moveTo(340,20); g.lineTo(240,170); g.lineTo(320,170); g.lineTo(290,280); g.lineTo(410,120); g.lineTo(330,120); g.closePath(); g.fill(); });
 ```
 
-For a flat, angled piece, `Ratkey.face([[x,y,z], …], accent)` takes three or more corners, counterclockwise as seen from the front.
+For a flat, angled piece, `Orbital.face([[x,y,z], …], accent)` takes three or more corners, counterclockwise as seen from the front.
 
-Register shapes in a script placed right after `ratkey.js`. Good shapes have 4 to 20 boxes, a clear outline and one or two accent parts.
+Register shapes in a script placed right after `orbital.js`. Good shapes have 4 to 20 boxes, a clear outline and one or two accent parts.
 
 ---
 
@@ -506,7 +506,7 @@ Set the project color once: `<html data-color="orange">`. It accepts `orange`, `
 
 For your own text, use these and nothing else: `var(--ink)` for text, `var(--soft)` for quieter text, `var(--acc)` for the project color on black glass, `var(--acct)` for colored text on a plate, `var(--on)` for text on paint. They change with light and dark mode by themselves.
 
-`<button data-rk-theme></button>` switches modes and remembers the choice. From code: `Ratkey.theme('light')`, `Ratkey.color('blue')`.
+`<button data-rk-theme></button>` switches modes and remembers the choice. From code: `Orbital.theme('light')`, `Orbital.color('blue')`.
 
 **Charts** go on black glass. The project color marks the one series that matters, and the rest are greys (`#f4f4f0`, `#a9aba7`, `#55575a`). Square ends, no curves, no fills that fade out, hairline grid in `#2a2b2e`, labels in Kode Mono. A second color is only for "needs you" amber, `#ffb30d`.
 
@@ -517,13 +517,13 @@ For your own text, use these and nothing else: `var(--ink)` for text, `var(--sof
 Nothing floats above the hull. Pop-ups come out of an opening and cover what is in it: a menu slides out of its side wall, a question comes down like a door, a message rises from the bottom and sinks again.
 
 ```js
-const yes = await Ratkey.ask('#view', { title: 'Delete this save?', text: 'You can undo it for a few seconds.', no: 'Keep it', yes: 'Delete', from: button });
-const i   = await Ratkey.menu('#view', ['Rename', 'Copy', { label: 'Delete', danger: true }], { from: button });   // -1 if closed
-const end = await Ratkey.say('#view', 'Save deleted', { undo: true });   // 'undo' or 'gone'
+const yes = await Orbital.ask('#view', { title: 'Delete this save?', text: 'You can undo it for a few seconds.', no: 'Keep it', yes: 'Delete', from: button });
+const i   = await Orbital.menu('#view', ['Rename', 'Copy', { label: 'Delete', danger: true }], { from: button });   // -1 if closed
+const end = await Orbital.say('#view', 'Save deleted', { undo: true });   // 'undo' or 'gone'
 ```
 
 - The first value is any opening: `window`, `screen`, `frame`, `swap`, `drum`, `list`, `drawers`, `pages`, `form`, `terminal`, `status`, `shutters` or `transfer`. Use the one the message is about. It should be at least 300px tall.
-- `from` is the button. Light runs from it first, so don't call `Ratkey.send` as well.
+- `from` is the button. Light runs from it first, so don't call `Orbital.send` as well.
 - Keep a message under about 40 letters. It stays 2.6 seconds, or 5.2 with undo. A new one replaces the old one, whose answer is then 'gone'.
 - Prefer doing the thing and offering undo over asking first. Ask only when it cannot be undone.
 - Name the buttons after what they do: "Delete" and "Keep it", never "OK" and "Cancel".
@@ -555,15 +555,15 @@ If you really need something new, it must pass all of these:
 5. Is it still until something happens, and done moving within about half a second?
 6. Does it work in light and dark, on a phone, by keyboard, and with motion turned off?
 
-Build it from `button`, `plate`, `glass` and `group` elements where you can, because those already do all of this. Any HTML may sit inside a plate. Your own CSS may set sizes and positions, never edges, shadows or shading. **If you are working for Will Ratkey himself and he likes it, ask if he wants it added to the design language,** so it never has to be made again. If he says yes, follow [`ADDING.md`](https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ADDING.md).
+Build it from `button`, `plate`, `glass` and `group` elements where you can, because those already do all of this. Any HTML may sit inside a plate. Your own CSS may set sizes and positions, never edges, shadows or shading. **If you are working for Will himself and he likes it, ask if he wants it added to the design language,** so it never has to be made again. If he says yes, follow [`ADDING.md`](https://raw.githubusercontent.com/RazberryRaccoon/raccoon-orbital/main/ADDING.md).
 
 ---
 
 ## 14. Working in an app or framework
 
-- Load `ratkey.js` once, as a normal script. It adds one global, `Ratkey`.
-- It watches the page. Elements added, removed or changed later are picked up by themselves, so React, Vue, Svelte and plain JavaScript all work. Changing `aria-pressed`, `data-rk`, `data-m`, `data-on`, `hidden`, `class`, `data-theme` or `data-color` updates the hull. If you move things some other way, call `Ratkey.refresh()`.
-- **These parts rearrange what is inside them:** `drum`, `list`, `drawers`, `pages`, `form`, `terminal`, `shutters`, `gate`. In a framework, render their contents once and don't re-render inside them. Use `Ratkey.items`, `Ratkey.go`, `Ratkey.value`, `Ratkey.reset` and their events.
+- Load `orbital.js` once, as a normal script. It adds one global, `Orbital`.
+- It watches the page. Elements added, removed or changed later are picked up by themselves, so React, Vue, Svelte and plain JavaScript all work. Changing `aria-pressed`, `data-rk`, `data-m`, `data-on`, `hidden`, `class`, `data-theme` or `data-color` updates the hull. If you move things some other way, call `Orbital.refresh()`.
+- **These parts rearrange what is inside them:** `drum`, `list`, `drawers`, `pages`, `form`, `terminal`, `shutters`, `gate`. In a framework, render their contents once and don't re-render inside them. Use `Orbital.items`, `Orbital.go`, `Orbital.value`, `Orbital.reset` and their events.
 - Plates cannot sit inside something that scrolls, other than the page. For long content use `list`, `drawers`, `pages` or `screen`, which scroll inside themselves.
 - For a full-screen app with no bar at the top, set `:root{--bar:0px}` and use one hull with `data-full`.
 
@@ -571,20 +571,20 @@ Build it from `button`, `plate`, `glass` and `group` elements where you can, bec
 
 | Call | What it does |
 |---|---|
-| `Ratkey.ready(run)` | runs your code once every part exists. Wrap all start-up calls in it |
-| `Ratkey.send(from, to)` | light runs from one part to another, which reacts. Returns a promise |
-| `Ratkey.flash(part)`, `Ratkey.ripple(part)` | light runs round a part, or out from it through every gap |
-| `Ratkey.dots(part)` | `.show(shape)`, `.say(word)`, `.wait()`, `.done()`, `.scatter()`, `.poke()` |
-| `Ratkey.shape(name, model)`, `Ratkey.picture(name, draw)`, `Ratkey.box(…)`, `Ratkey.mirror(faces)` | new shapes. `mirror` copies faces to the other side, left to right |
-| `Ratkey.show(swap, view)` | change view, with the doors |
-| `Ratkey.open(part)`, `Ratkey.close(part)` | iris, shutters, gate |
-| `Ratkey.go(part, number)` | drum, list, drawers, pages, turntable |
-| `Ratkey.items(part, rows)` | new rows for a drum or list |
-| `Ratkey.status(part, state, title, text)` | see Status |
-| `Ratkey.value(control, value)`, `Ratkey.reset(form)` | sliders, toggles and fields, and clearing a form |
-| `Ratkey.ask`, `Ratkey.menu`, `Ratkey.say` | see section 11 |
-| `Ratkey.theme(name)`, `Ratkey.color(name)` | `'dark'`, `'light'`, `'toggle'`, and any color from section 10 |
-| `Ratkey.refresh()`, `Ratkey.check()` | redraw, and look for mistakes |
+| `Orbital.ready(run)` | runs your code once every part exists. Wrap all start-up calls in it |
+| `Orbital.send(from, to)` | light runs from one part to another, which reacts. Returns a promise |
+| `Orbital.flash(part)`, `Orbital.ripple(part)` | light runs round a part, or out from it through every gap |
+| `Orbital.dots(part)` | `.show(shape)`, `.say(word)`, `.wait()`, `.done()`, `.scatter()`, `.poke()` |
+| `Orbital.shape(name, model)`, `Orbital.picture(name, draw)`, `Orbital.box(…)`, `Orbital.mirror(faces)` | new shapes. `mirror` copies faces to the other side, left to right |
+| `Orbital.show(swap, view)` | change view, with the doors |
+| `Orbital.open(part)`, `Orbital.close(part)` | iris, shutters, gate |
+| `Orbital.go(part, number)` | drum, list, drawers, pages, turntable |
+| `Orbital.items(part, rows)` | new rows for a drum or list |
+| `Orbital.status(part, state, title, text)` | see Status |
+| `Orbital.value(control, value)`, `Orbital.reset(form)` | sliders, toggles and fields, and clearing a form |
+| `Orbital.ask`, `Orbital.menu`, `Orbital.say` | see section 11 |
+| `Orbital.theme(name)`, `Orbital.color(name)` | `'dark'`, `'light'`, `'toggle'`, and any color from section 10 |
+| `Orbital.refresh()`, `Orbital.check()` | redraw, and look for mistakes |
 
 | Event | Fired on | `e.detail` |
 |---|---|---|

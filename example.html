@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shelf</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=Oxanium:wght@400..800&display=swap">
-<link rel="stylesheet" href="ratkey.css">
+<link rel="stylesheet" href="orbital.css">
 <style>
 /* on a phone everything is one column, so the heading goes above its form */
 @media (max-width:900px) { #new { order: 1 } }
@@ -91,14 +91,14 @@
 </section>
 </main>
 
-<script src="ratkey.js"></script>
+<script src="orbital.js"></script>
 <script>
-const B = Ratkey.box;
-Ratkey.shape('cartridge', { faces: [
+const B = Orbital.box;
+Orbital.shape('cartridge', { faces: [
   B(0, .1, 0, 1.5, .78, .2), B(0, -.4, 0, 1.3, .24, .16),
   B(0, .12, .11, 1.16, .5, .03, 1, 1), B(0, .54, 0, 1.2, .1, .14)
 ], yaw: -.5, pitch: .3, scale: 1.05 });
-Ratkey.shape('advance', { faces: [
+Orbital.shape('advance', { faces: [
   B(0, 0, 0, 2, .95, .26, .9), B(0, .04, .14, .96, .66, .03, 1, 1),
   B(-.76, .04, .15, .26, .08, .05), B(-.76, .04, .15, .08, .26, .05),
   B(.68, -.02, .15, .12, .12, .05), B(.86, .08, .15, .12, .12, .05),
@@ -117,19 +117,19 @@ let games = [
 const $ = s => document.querySelector(s);
 let now = 4;
 const tell = i => { now = i; const [n, y, by] = games[i]; $('#g-name').textContent = n; $('#g-by').textContent = by; $('#g-year').textContent = y; };
-const fill = () => Ratkey.items('#shelf', games.map(([n, y]) => [n, String(y)]));
+const fill = () => Orbital.items('#shelf', games.map(([n, y]) => [n, String(y)]));
 
-Ratkey.ready(() => { fill(); Ratkey.go('#shelf', 4); tell(4); });
-$('#shelf').addEventListener('rk:pick', e => { tell(e.detail.index); Ratkey.flash('#facts'); });
-$('#play').onclick = e => { Ratkey.say('#shelf', 'Opening ' + games[now][0], { from: e.currentTarget }); };
+Orbital.ready(() => { fill(); Orbital.go('#shelf', 4); tell(4); });
+$('#shelf').addEventListener('rk:pick', e => { tell(e.detail.index); Orbital.flash('#facts'); });
+$('#play').onclick = e => { Orbital.say('#shelf', 'Opening ' + games[now][0], { from: e.currentTarget }); };
 $('#more').onclick = async e => {
-  const from = e.currentTarget, i = await Ratkey.menu('#shelf', ['Rename', 'Copy', { label: 'Remove', danger: true }], { from });
-  if (i !== 2 || !await Ratkey.ask('#shelf', { title: 'Remove this game?', text: 'The file stays on the card.', no: 'Keep it', yes: 'Remove', from })) return;
-  const gone = games[now], at = now; games.splice(at, 1); fill(); tell(Math.min(at, games.length - 1)); Ratkey.go('#shelf', now);
-  if (await Ratkey.say('#shelf', gone[0] + ' removed', { undo: true }) === 'undo') { games.splice(at, 0, gone); fill(); Ratkey.go('#shelf', at); tell(at); }
+  const from = e.currentTarget, i = await Orbital.menu('#shelf', ['Rename', 'Copy', { label: 'Remove', danger: true }], { from });
+  if (i !== 2 || !await Orbital.ask('#shelf', { title: 'Remove this game?', text: 'The file stays on the card.', no: 'Keep it', yes: 'Remove', from })) return;
+  const gone = games[now], at = now; games.splice(at, 1); fill(); tell(Math.min(at, games.length - 1)); Orbital.go('#shelf', now);
+  if (await Orbital.say('#shelf', gone[0] + ' removed', { undo: true }) === 'undo') { games.splice(at, 0, gone); fill(); Orbital.go('#shelf', at); tell(at); }
 };
-$('#go').onclick = e => { Ratkey.status('#sync', 'work', 'Copying', '15 saves'); Ratkey.send(e.currentTarget, '#copy'); };
-$('#copy').addEventListener('rk:moved', () => Ratkey.status('#sync', 'done', 'Copied', '15 saves'));
+$('#go').onclick = e => { Orbital.status('#sync', 'work', 'Copying', '15 saves'); Orbital.send(e.currentTarget, '#copy'); };
+$('#copy').addEventListener('rk:moved', () => Orbital.status('#sync', 'done', 'Copied', '15 saves'));
 $('#new').addEventListener('rk:submit', e => { const d = e.detail.data; games.push([d.name, +d.year, 'You']); fill(); });
 </script>
 </body>

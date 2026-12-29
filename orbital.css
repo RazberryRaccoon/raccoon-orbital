@@ -1,6 +1,6 @@
-/* Ratkey design language 1.0.4: type, spacing and the look of text. Use this file exactly as it is, together with ratkey.js.
-   Panels, gaps, light and shadow are drawn by ratkey.js. Nothing here should ever add a border, a shadow, a gradient or a rounded corner.
-   Free to use under the MIT License, (c) 2026 Will Ratkey, https://github.com/RazberryRaccoon/ratkey-ui */
+/* Raccoon Orbital design language 2.0.0: type, spacing and the look of text. Use this file exactly as it is, together with orbital.js.
+   Panels, gaps, light and shadow are drawn by orbital.js. Nothing here should ever add a border, a shadow, a gradient or a rounded corner.
+   Free to use under the MIT License, (c) 2026 RazberryRaccoon, https://github.com/RazberryRaccoon/raccoon-orbital */
 :root{color-scheme:light;--ink:#111213;--soft:#454746;--page:#dcdcd7;--acc:#ff4b1f;--on:#160602;--accd:color-mix(in srgb,var(--acc) 80%,#fff);--acct:color-mix(in srgb,var(--acc) 66%,#000);
  --big:Oxanium,Arial,sans-serif;--head:"Kode Mono",Oxanium,monospace;--body:Oxanium,"Helvetica Neue",Arial,sans-serif;--screen:"Kode Mono",ui-monospace,monospace;
  --m:clamp(56px,6vw,96px);--sx:calc(var(--m)*.42);--pad:clamp(26px,2.4vw,36px);--in:calc(var(--m) - var(--sx));--around:clamp(34px,4vw,60px);--bar:52px;--hz:.88;--sz:.95;font-synthesis:none}

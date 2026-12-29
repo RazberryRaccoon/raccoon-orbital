@@ -40,12 +40,12 @@ function ignite(h,k,f,pts){const[a,b]=pts;h.send(a,{tail:90});h.send(b,{tail:90}
 
 /* ---------- start ---------- */
 const S1=$('#start'),b1=$$('.picks button',S1),d1=new Dots.Swarm($('.dots',S1),{n:2300,start:'heap',turn:true});
-const h1=Hull.make(S1,h=>{const{W,H,sx,small}=h,w=h.R('.win'),y=h.R('.mark').t,k=picks(h),c=small?34:60,x0=small?sx:k.x,y0=small?k.by:0,o=bay(w,c,x0,y0,W+B,y),s=H-y,u=small?W*.42:k.x,v=o.k2-y;
+const h1=Hull.make(S1,h=>{const{W,H,sx,small}=h,w=h.R('.win'),y=h.R('.mark').t,k=picks(h),c=small?34:60,x0=small?sx:k.x,y0=small?k.by:0,o=bay(w,c,x0,y0,W+B,y),sg=Kit.signAt(sx,y,W,small,B);
  const cells=[...frame(h),{p:rect(sx,0,small?W+B:k.x,k.t),t:0},...k.cells];if(!small&&k.b<y-1)cells.push({p:rect(sx,k.b,k.x,y),t:.16});
- cells.push(...o.cells,{p:[[sx,y],[u,y],[u-s,H],[sx,H]],t:.2},{p:[[u,y],[v,y],[v-s,H],[u-s,H]],t:.1},{p:[[v,y],[W+B,y],[W+B,H],[v-s,H]],t:.24});
+ cells.push(...o.cells,...sg.cells);
  const go=small?p=>[p,[o.k1-k.by,k.by],o.top]:p=>[p,[k.x,o.k1-k.x],o.left],ent=small?o.top:o.left;
- return{cells,wires:[spine(h),...o.wires,small?[[sx,k.by],[W+B,k.by]]:[[k.x,0],[k.x,y]],[[sx,y],[W+B,y]]],paths:{go,at:k.at,ent,loop:shut(o.p),both:both(o.p,small?1:0),src:small?[[sx,k.by],[o.k1-k.by,k.by],o.top]:[[k.x,0],[k.x,o.k1-k.x],o.left]},
-  print(g){const a=sx+(small?9:20),z=W-(small?9:20);const m=Kit.span(g,'RATKEY'),q=(z-a)/m.w,ch=m.a*q;g.save();g.translate(a+m.l*q,y+(s+ch)/2);g.scale(q,q);g.fillStyle='#f00';g.fillText('RATKEY',0,0);g.restore();g.strokeStyle='#0f0';g.lineWidth=1.5;for(const[X,Y]of small?[]:[[W-26,26],[k.x+26,y-26]]){g.beginPath();g.moveTo(X-7,Y);g.lineTo(X+7,Y);g.moveTo(X,Y-7);g.lineTo(X,Y+7);g.stroke()}}}});
+ return{cells,wires:[spine(h),...o.wires,small?[[sx,k.by],[W+B,k.by]]:[[k.x,0],[k.x,y]],[[sx,y],[W+B,y]],...sg.wires],paths:{go,at:k.at,ent,loop:shut(o.p),both:both(o.p,small?1:0),src:small?[[sx,k.by],[o.k1-k.by,k.by],o.top]:[[k.x,0],[k.x,o.k1-k.x],o.left]},
+  print(g){Kit.sign(g,sx,y,W,small);g.strokeStyle='#0f0';g.lineWidth=1.5;for(const[X,Y]of small?[]:[[W-26,26],[k.x+26,y-26]]){g.beginPath();g.moveTo(X-7,Y);g.lineTo(X+7,Y);g.moveTo(X,Y-7);g.lineTo(X,Y+7);g.stroke()}}}});
 const lead=(h,sw)=>{const p=h.paths.ent,r=h.R(sw.cv);return[p[0]-r.l,p[1]-r.t]};
 function show1(i,src){choose(h1,b1,i);const p=h1.paths;h1.send(src||p.go(p.at[i]),{done(){ignite(h1,'win',()=>d1.become(b1[i].dataset.s,{from:lead(h1,d1)}),p.both)}})}
 b1.forEach((b,i)=>{pressy(h1,b,'b'+i);b.onclick=()=>show1(i)});

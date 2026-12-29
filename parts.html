@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ratkey parts</title>
+<title>Raccoon Orbital parts</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=Oxanium:wght@400..800&display=swap">
-<link rel="stylesheet" href="ratkey.css">
+<link rel="stylesheet" href="orbital.css">
+<link rel="icon" type="image/svg+xml" href="site/showcase/icon.svg">
 </head>
 <body>
 <header data-rk="bar">
-  <nav><a href="https://ratkeyui.willratkey.com">Showcase</a><a href="#start">Start</a><a href="#plates">Plates</a><a href="#lists">Lists</a><a href="#forms">Forms</a><a href="#text">Text</a><a href="#status">Status</a><a href="#popups">Pop-ups</a><a href="#machines">Machines</a><a href="#send">Transfer</a><a href="#color">Color</a><a href="#controls">Controls</a></nav>
+  <nav><a href="https://raccoon-orbital.pages.dev">Showcase</a><a href="#start">Start</a><a href="#plates">Plates</a><a href="#lists">Lists</a><a href="#forms">Forms</a><a href="#text">Text</a><a href="#status">Status</a><a href="#popups">Pop-ups</a><a href="#machines">Machines</a><a href="#send">Transfer</a><a href="#color">Color</a><a href="#controls">Controls</a></nav>
   <button data-rk-theme></button>
 </header>
 
@@ -26,7 +27,7 @@
     </div>
   </div>
   <div data-rk="window" id="hero" data-dots="ship"></div>
-  <div data-rk="decal" style="--span:2">RATKEY</div>
+  <div data-rk="decal" style="--span:2">ORBITAL</div>
 </section>
 
 <!-- plates in every material -->
@@ -179,7 +180,7 @@
 </section>
 </main>
 
-<script src="ratkey.js"></script>
+<script src="orbital.js"></script>
 <script>
 const craft = [['Sputnik 1','1957'],['Explorer 1','1958'],['Vostok 1','1961'],['Mariner 4','1964'],['Luna 9','1966'],['Apollo 11','1969'],['Salyut 1','1971'],['Voyager 2','1977'],['Voyager 1','1977'],['Giotto','1985'],['Hubble','1990'],['Mars Pathfinder','1996'],['Hayabusa','2003'],['New Horizons','2006'],['Curiosity','2011'],['Parker Solar Probe','2018'],['James Webb','2021'],['Europa Clipper','2024']];
 const $ = s => document.querySelector(s);
@@ -190,16 +191,16 @@ for (const id of ['#drum', '#list']) {
 const words = { send: ['Sent', 'One pulse, from the button to here.'], work: ['Working', 'Light keeps moving only while something is.'], done: ['Finished', 'It worked, and it can wait.'], need: ['Needs you', 'A second color, kept only for this.'] };
 $('#status [data-pick]').addEventListener('rk:pick', async e => {
   const k = e.detail.value;
-  await Ratkey.send(e.detail.button, '#rings');
-  Ratkey.status('#rings', k, ...words[k]);
+  await Orbital.send(e.detail.button, '#rings');
+  Orbital.status('#rings', k, ...words[k]);
 });
-$('#bmenu').onclick = async e => { const i = await Ratkey.menu('#bay', ['Rename', 'Copy', 'Share', { label: 'Delete', danger: true }], { from: e.currentTarget }); if (i >= 0 && i < 3) Ratkey.say('#bay', ['Name changed', 'Copied', 'Link ready to share'][i]); if (i === 3) remove(); };
+$('#bmenu').onclick = async e => { const i = await Orbital.menu('#bay', ['Rename', 'Copy', 'Share', { label: 'Delete', danger: true }], { from: e.currentTarget }); if (i >= 0 && i < 3) Orbital.say('#bay', ['Name changed', 'Copied', 'Link ready to share'][i]); if (i === 3) remove(); };
 $('#bask').onclick = e => remove(e.currentTarget);
-$('#bsay').onclick = e => Ratkey.say('#bay', 'Saved', { from: e.currentTarget });
+$('#bsay').onclick = e => Orbital.say('#bay', 'Saved', { from: e.currentTarget });
 async function remove(from) {
-  if (!await Ratkey.ask('#bay', { title: 'Delete this ship?', text: 'You can undo it for a few seconds.', no: 'Keep it', yes: 'Delete', from })) return;
-  Ratkey.dots('#bay').scatter();
-  if (await Ratkey.say('#bay', 'Ship deleted', { undo: true }) === 'undo') { Ratkey.dots('#bay').show('ship'); Ratkey.say('#bay', 'Ship is back'); }
+  if (!await Orbital.ask('#bay', { title: 'Delete this ship?', text: 'You can undo it for a few seconds.', no: 'Keep it', yes: 'Delete', from })) return;
+  Orbital.dots('#bay').scatter();
+  if (await Orbital.say('#bay', 'Ship deleted', { undo: true }) === 'undo') { Orbital.dots('#bay').show('ship'); Orbital.say('#bay', 'Ship is back'); }
 }
 $('#color [data-rk=wheel]').addEventListener('rk:pick', e => $('#cname').textContent = e.detail.name);
 setInterval(() => { const b = $('#bar1'); b.value = b.value >= 100 ? 5 : b.value + 13; }, 1600);

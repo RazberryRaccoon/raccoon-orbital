@@ -1,4 +1,4 @@
-:root{color-scheme:light;--ink:#111213;--soft:#454746;--page:#dcdcd7;--acc:#ff4b1f;--acct:color-mix(in srgb,var(--acc) 66%,#000);--accd:color-mix(in srgb,var(--acc) 80%,#fff);--on:#160602;--m:clamp(56px,6vw,96px);--sx:calc(var(--m)*.42);--bar:52px;--big:Oxanium;--head:"Kode Mono";--body:Oxanium;--scr:"Kode Mono";--mw:600;--lw:500;--hz:.88;--sz:.95;--mk:.17;font-synthesis:none}
+:root{color-scheme:light;--ink:#111213;--soft:#454746;--page:#dcdcd7;--acc:#ff4b1f;--acct:color-mix(in srgb,var(--acc) 66%,#000);--accd:color-mix(in srgb,var(--acc) 80%,#fff);--on:#160602;--m:clamp(56px,6vw,96px);--sx:calc(var(--m)*.42);--bar:52px;--big:Oxanium;--head:"Kode Mono";--body:Oxanium;--scr:"Kode Mono";--mw:600;--lw:500;--hz:.88;--sz:.95;--mk:.196;font-synthesis:none}
 /* two stock fonts, in their standard weights. big: large bold lettering. head: headers. body: reading. scr: screens. hz and sz even out how big Kode Mono looks beside Oxanium */
 :root[data-theme=dark]{color-scheme:dark;--acct:var(--accd);--ink:#f2f2ee;--soft:#b9bbb9;--page:#17181a}
 *{box-sizing:border-box;min-width:0}
@@ -31,7 +31,7 @@ p{text-wrap:pretty}
 .picks [aria-pressed=true]{color:var(--ink)}
 button:active{translate:0 1px}
 
-.start{grid-template-columns:calc(42vw - var(--m)) 1fr;grid-template-rows:auto 1fr auto auto}.start .win{grid-row:1/4;min-height:380px}.start .picks{grid-row:3}.start .mark{grid-column:1/-1;margin:0 calc(var(--m)*-1);height:calc((100vw - var(--sx) - 40px)*var(--mk) + 44px)}
+.start{grid-template-columns:calc(42vw - var(--m)) 1fr;grid-template-rows:auto 1fr auto auto}.start .win{grid-row:1/4;min-height:380px}.start .picks{grid-row:3}.start .mark{grid-column:1/-1;margin:0 calc(var(--m)*-1);height:calc((100vw - var(--sx) - 144px)*var(--mk) + 80px)}
 .start .copy{grid-row:1}
 
 .panels{grid-template-rows:auto 1fr auto}.panels .copy{padding-bottom:34px}.tune{align-self:end;padding:26px 0 30px;display:grid;gap:20px}.pair{display:grid;grid-template-columns:1fr 1.35fr;margin-left:calc(var(--sx) - var(--m))}.pair button{min-height:60px;font-weight:var(--mw);padding-left:26px}.pair button:first-child{padding-left:calc(var(--m) - var(--sx))}
@@ -111,7 +111,7 @@ footer{grid-column:1/-1;padding:20px 0 22px;color:var(--soft);font-size:15px}foo
  .copy{padding:32px 0 26px}
  .two>.win{height:min(88vw,430px);min-height:0;margin:34px 0 30px}
  .picks{flex-direction:row;margin:0 calc(var(--m)*-1) 0 calc(var(--sx) - var(--m))!important}.picks button{flex:1 1 auto;min-height:62px;padding:0 6px 10px 13px;font-size:15px;line-height:1.15}
- .start .mark{height:calc((100vw - var(--sx) - 18px)*var(--mk) + 34px)}
+ .start .mark{height:calc((100vw - var(--sx) - 65px)*var(--mk) + 36px)}
  .panels .copy{padding-bottom:26px}.board{height:430px;margin:0 calc(var(--m)*-1) 0 calc(var(--sx) - var(--m))}.tune{padding:22px 0 18px}.pair{margin-right:calc(var(--m)*-1)}
  .light .rings{height:min(104vw,480px);min-height:0;margin:34px 0 30px}.status{width:60%;padding:0}.status p{font-size:15px;line-height:1.35;margin-top:8px}.status strong{font-size:calc(min(8vw,44px)*var(--sz))}
  .crew .copy{padding-bottom:12px}.say{padding-top:10px}.row{margin:22px calc(var(--m)*-1) 0 calc(var(--sx) - var(--m))}.row button{font-size:16px;padding:0 6px 8px 15px!important}.stage{height:620px;margin:34px 0 34px}
