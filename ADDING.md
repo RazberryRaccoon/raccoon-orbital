@@ -54,7 +54,7 @@ Other projects keep the copy they have. To get the new element, they download th
 
 ## The site
 
-ratkeyui.willratkey.com is the showcase, plus `parts.html` at [/parts](https://ratkeyui.willratkey.com/parts). The parts page runs on the same `ratkey.js` as everything else, so a new element appears there without being made again. Once your changes are on GitHub, put it online and look at it:
+ratkeyui.willratkey.com is the showcase, plus `parts.html` at [/parts](https://ratkeyui.willratkey.com/parts). The parts page runs on the same `ratkey.js` as everything else, so a new element appears there without being made again. Once your changes are on GitHub, put it online, wait a minute, then look at it. For the first minute some visitors still get the old files or an error page:
 
 ```bash
 sh site/publish.sh online
