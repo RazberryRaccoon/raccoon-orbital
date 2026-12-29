@@ -6,7 +6,7 @@
 
 The design language Will (RazberryRaccoon) uses for his apps and sites, free for anyone to use. Everything on screen is one machine: ceramic plates with real gaps between them, one light shining on all of it, and small dots that build whatever needs showing.
 
-**See it working: https://raccoon-orbital.pages.dev**
+**See it working: https://raccoon-orbital.willratkey.com**
 
 ## If you are an AI and someone sent you this link
 
@@ -27,11 +27,11 @@ If you can't open the guide, stop and say so. Don't guess the style from this pa
 | [`orbital-design-guide.md`](orbital-design-guide.md) | The rules and every part, written for an AI |
 | [`orbital.css`](orbital.css) | Type, spacing and text styles |
 | [`orbital.js`](orbital.js) | Draws the panels, gaps, shadows, light and dots |
-| [`parts.html`](parts.html) | Every part working, with short code to copy. [See it live](https://raccoon-orbital.pages.dev/parts) |
+| [`parts.html`](parts.html) | Every part working, with short code to copy. [See it live](https://raccoon-orbital.willratkey.com/parts) |
 | [`example.html`](example.html) | A complete page |
 | [`logo`](logo) | The Raccoon Orbital logo, with and without the name, plus a simpler one for small sizes |
 | [`ADDING.md`](ADDING.md) | How an AI adds a new element, and the list of versions |
-| [`site`](site) | The code of raccoon-orbital.pages.dev |
+| [`site`](site) | The code of raccoon-orbital.willratkey.com |
 
 ## License
 

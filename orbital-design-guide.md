@@ -1,6 +1,6 @@
 # The Raccoon Orbital design language
 
-Version 2.0.0, December 2026. Live reference: https://raccoon-orbital.pages.dev
+Version 2.0.0, December 2026. Live reference: https://raccoon-orbital.willratkey.com
 
 **This guide is written for you, the AI that is about to design or build something in this style.** Follow it and the result will look like it came from the same workshop as everything else that uses it. It covers websites and apps first, then how to carry the same look into games, handheld software, images and anything else.
 

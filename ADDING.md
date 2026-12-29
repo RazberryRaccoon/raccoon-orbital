@@ -54,13 +54,13 @@ Other projects keep the copy they have. To get the new element, they download th
 
 ## The site
 
-raccoon-orbital.pages.dev is the showcase, plus `parts.html` at [/parts](https://raccoon-orbital.pages.dev/parts). The parts page runs on the same `orbital.js` as everything else, so a new element appears there without being made again. Once your changes are on GitHub, put it online, wait a minute, then look at it. For the first minute some visitors still get the old files or an error page:
+raccoon-orbital.willratkey.com is the showcase, plus `parts.html` at [/parts](https://raccoon-orbital.willratkey.com/parts). The parts page runs on the same `orbital.js` as everything else, so a new element appears there without being made again. Once your changes are on GitHub, put it online, wait a minute, then look at it. For the first minute some visitors still get the old files or an error page:
 
 ```bash
 sh site/publish.sh online
 ```
 
-This needs a computer signed in to Will's Cloudflare account (`npx wrangler@latest whoami`). The site is a Cloudflare Pages project called `raccoon-orbital`. If it isn't, tell Will the element is in the repository but not on the site yet.
+This needs a computer signed in to Will's Cloudflare account (`npx wrangler@latest whoami`). The site is a Cloudflare Worker called `raccoon-orbital`. If it isn't, tell Will the element is in the repository but not on the site yet.
 
 The showcase itself, in `site/showcase`, is older code of its own. Leave it alone unless Will asks.
 
