@@ -1,6 +1,6 @@
 # The Ratkey design language
 
-Version 1.0.3, December 2026. Live reference: https://ratkeyui.willratkey.com
+Version 1.0.4, December 2026. Live reference: https://ratkeyui.willratkey.com
 
 **This guide is written for you, the AI that is about to design or build something in this style.** Follow it and the result will look like it came from the same workshop as everything else that uses it. It covers websites and apps first, then how to carry the same look into games, handheld software, images and anything else.
 
@@ -28,8 +28,8 @@ Version 1.0.3, December 2026. Live reference: https://ratkeyui.willratkey.com
    - **You can only write text:** link the page to these fixed addresses, in the same places as in section 4. It then works as one `index.html` with nothing else to download.
 
      ```html
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.3/ratkey.css">
-     <script src="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.3/ratkey.js"></script>
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.4/ratkey.css">
+     <script src="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.4/ratkey.js"></script>
      ```
      Never link a page to `raw.githubusercontent.com`. Browsers refuse to run files from there.
    - **The page may not load outside files, or must be one single file:** paste both files into it with a script. Do not retype them.
@@ -135,12 +135,14 @@ How it works: every element with `data-rk` becomes a real part of the hull. You 
 | `--rows` | rows | `--rows:1fr auto` |
 | `--span` | how many columns this part covers | `--span:2` |
 | `--down` | how many rows this part covers | `--down:2` |
-| `--h` | smallest height of an opening or machine | `--h:520px` |
+| `--h` | smallest height of an opening or machine. Without it they are 320 to 480px. For a `plate` or `glass`, use `min-height` in your own CSS | `--h:520px` |
 | `--cols-small`, `--rows-small`, `--span-small`, `--h-small` | the same, on screens up to 900px | `--cols-small:1fr 1fr` |
 
 **On screens up to 900px every grid becomes one column by itself.** Rows of buttons stay in a row, or become two by two when they need the room. Only set a `-small` value when that is not good enough.
 
 **That column follows the order of your HTML,** so a heading that sits to the right of its form ends up below it. Write things in the order they should be read, or fix the order on phones with CSS `order`.
+
+`--cols` never applies to phones, wherever you set it. Only `--cols-small` does.
 
 **Look at widths in between too.** Three columns get tight below about 1200px. You can set `--cols` in your own stylesheet instead of in `style`, and change it there with a media query: `@media (max-width:1200px) { #kits { --cols: 3fr 2fr } }`.
 
@@ -168,7 +170,8 @@ Vary the layout from hull to hull. If two in a row have the same shape, flip or 
 | Numbers, facts, code, logs, a table | `glass` or `screen` with `rk-rows` |
 | An action | `button` |
 | Choose one of 2 to 6 | `group` with `data-pick="one"` and `button`s |
-| Tick things off: a checklist, the steps of a job | `group` with `data-pick="many"` and `button`s |
+| Tick things off: a checklist, the steps of a job | `group` with `data-pick="many"` and up to about 12 `button`s |
+| Tick things off a list that keeps growing | `drum` or `list`, with a "Done" button that moves the row to a second list |
 | Choose one from a long list, slowly and nicely | `drum` |
 | Scan, search or compare a long list | `list` |
 | Browse things in groups, or questions and answers | `drawers` |
@@ -233,6 +236,8 @@ A button is a plate that sinks when pressed, with a small lamp touching a gap. T
 
 In a column of buttons the lamps sit on the right edge, so a column looks best to the left of what it works.
 
+**Don't turn buttons off.** A disabled button looks the same as the others and can't say why it does nothing. Let it be pressed, and explain with a message: "Add a movie first".
+
 A choice is a group with `data-pick="one"` (or `"many"`). It looks after `aria-pressed` and fires `rk:pick`. Buttons stack by default. Add `data-dir="row"` for a row. The event comes before any light sets off, so a listener can still change the button's `data-do`. With `"many"`, `e.detail.on` says whether that button is now on.
 
 ```html
@@ -289,8 +294,13 @@ Views can be `window`, `screen`, `frame`, `drum`, `list`, `drawers`, `pages`, `f
 ```
 
 - The `span` in each row is the short value on the right. A name and its value share one line, and together they fit about 25 letters on a phone and 35 in a `list` 460px wide. A name that is too long gets cut, so make the list wide enough for the longest one.
-- `list` has a search box. `data-find="off"` removes it, and `data-none` sets the "nothing found" text.
+- `list` has a search box. `data-find="off"` removes it.
+- With no rows, a `drum` or `list` says "Nothing here yet", and a search with no match says "Nothing matches." `data-none` puts your own words there.
 - `drum` and `list` fire `rk:pick` with `{index, value, item}`. Change the rows later with `Ratkey.items('#ships', [['Luna 9','1966'], …])`.
+  - `index` is the place in the whole list, even during a search. `value` is the name alone, or the row's `data-value`. `item` is `[name, note, value]`.
+  - A `drum` fires once, when it comes to rest, and not for the rows it passes. It also fires after `Ratkey.go` and `Ratkey.items`. A `list` fires only when someone picks a row.
+  - `Ratkey.items` keeps a `drum` at the same place in the list, and clears the pick in a `list`. To land on a certain row, call `Ratkey.go('#ships', 3)` right after it.
+  - Rows are plain text, so what people type is safe to show.
 - `drawers` always has exactly one open.
 
 ### Forms
@@ -308,7 +318,8 @@ The same rows work in both kinds, so you can offer both in a `swap`.
 </form>
 ```
 
-- `form`: a line of light runs down past every answered row. When it is unbroken it reaches the button, and the button turns to paint. If something is missing, light shows where the line is broken. `data-need` is what it says there.
+- `form`: a line of light runs down past every answered row. When it is unbroken it reaches the button, and the button turns to paint. If something is missing, light shows where the line is broken. `data-need` is what it says there, both for an empty row and for a wrong answer, so word it for both: "Four digits, like 1994". Only rows marked `required` have to be filled in. An empty optional row counts as answered, so its light is on from the start.
+- After sending, the button says "Sent" and the answers stay. Pressing it again clears the form. To clear it yourself, call `Ratkey.reset('#new')`.
 - `terminal`: asks one question at a time on black glass. Add `data-ask="Who is this?"` to each row, and `data-done` to the form for the last line.
 - A `select` with up to four options becomes plates you press. With five or more it stays a normal dropdown, and its first option counts as the answer. If people have to choose, start it with `<option value="">Pick one</option>`. `data-seg` on the row keeps the plates for more than four short options.
 - Both fire `rk:submit` with `e.detail.data`. Nothing is sent anywhere unless you do it, or the form has an `action`.
@@ -346,6 +357,8 @@ Two to six pages, under about 25 words each.
 ```js
 Ratkey.status('#sync', 'work', 'Copying', '12 of 34 files');
 ```
+
+`data-state="off"` on the part sets how it starts.
 
 - `send`: one pulse, then dark. Something was handed over.
 - `work`: light keeps moving. Only while something really is happening.
@@ -408,9 +421,9 @@ What `data-do` can say depends on what it points to:
 | `transfer` | `go`, or a shape to build where it is | sends across |
 | `status` | `send`, `work`, `done`, `need`, `off` | |
 | `drawers`, `pages`, `wheel` | a number, from 0 | |
-| `plate`, `paint`, `button` | | its outline lights up |
+| anything else: `drum`, `list`, `form`, `screen`, `glass`, `plate`, `button` | | its outline lights up. Do the rest yourself on `rk:arrive` |
 
-From code: `await Ratkey.send(button, '#view')`. It resolves when the light arrives.
+From code: `await Ratkey.send(button, '#view')`. It resolves when the light arrives. It carries no `data-do`, so a window's dots flinch and keep their shape. Follow it with `Ratkey.dots('#view').show('mech')` to change them.
 
 Before you call anything on a part as the page opens, wait for the hull: `Ratkey.ready(() => { Ratkey.items('#ships', rows); })`. Code that runs from a click doesn't need this, and neither do `Ratkey.shape` and `Ratkey.picture`.
 
@@ -422,18 +435,24 @@ Light needs an unbroken path of gaps, so the button and its target must be in th
 
 Dots build things out of points in 3D. They live in `window`, `iris`, `board`, `transfer` and the middle of the `wheel`.
 
-Built in: `ship`, `mech`, `planet`, `handheld`, `gem`, `ball`, `ring`, `stars`, `heap`, `check`, and `word:Anything` (up to 9 letters).
+Built in: `ship`, `mech`, `planet`, `handheld`, `gem`, `ball`, `ring`, `stars`, `heap`, `check`, and `word:Anything` (up to 9 letters, numbers, spaces or signs, such as `word:6:00`). Long words and wide pictures shrink to fit the window.
 
 `data-dots` is the shape a window starts with. `data-count` sets how many dots it has. The library picks 420 to 2,300 by size, so ask for more, such as `data-count="2300"`, when a detailed shape looks thin. People can turn the shape by dragging it, and `data-turn="off"` stops that.
 
 ```js
-Ratkey.dots('#view').show('mech');   // also .say('Hello')  .wait()  .done()  .scatter()  .poke()
+Ratkey.dots('#view').show('mech');
 ```
+
+The others: `.say('Hello')` spells a word, `.wait()` makes a turning ring for work in progress, `.done()` a check mark, `.scatter()` drops them in a heap, and `.poke()` makes them flinch.
+
+If the first shape depends on saved data, leave out `data-dots` and call `.show()` inside `Ratkey.ready`. The window then opens with the right shape.
+
+Screen readers skip the dots, so whatever they tell people should also be in the text.
 
 **Make your own shape for each project.** It is the quickest way to make a page belong to its subject. Build it from boxes. The space runs from about -1 to 1, y is up, and the front faces +z.
 
 ```js
-// box(x, y, z, width, height, depth, taper, accent): taper narrows the top (.8) or widens it (1.2), accent = 1 uses the project color
+// box(x, y, z, width, height, depth, taper, accent): x, y, z is the middle of the box, taper narrows the top (.8) or widens it (1.2), accent = 1 uses the project color
 Ratkey.shape('cartridge', {
   faces: [
     Ratkey.box(0, 0, 0, 1.1, 1.2, .16),
@@ -442,7 +461,8 @@ Ratkey.shape('cartridge', {
   ],
   yaw: -.5, pitch: .3, scale: 1
 });
-// or draw something flat: white becomes white dots, red becomes the project color
+// yaw turns it sideways and pitch tips it, in radians. Stay between -.6 and .6. scale 1 is normal, .8 to 1.1 is the useful range
+// or draw something flat on a canvas that is always 640 wide and 300 tall. The pen starts white. Fill or draw lines in 'white' for white dots and 'red' for the project color
 Ratkey.picture('bolt', (g, w, h) => { g.beginPath(); g.moveTo(340,20); g.lineTo(240,170); g.lineTo(320,170); g.lineTo(290,280); g.lineTo(410,120); g.lineTo(330,120); g.closePath(); g.fill(); });
 ```
 
@@ -502,8 +522,9 @@ const i   = await Ratkey.menu('#view', ['Rename', 'Copy', { label: 'Delete', dan
 const end = await Ratkey.say('#view', 'Save deleted', { undo: true });   // 'undo' or 'gone'
 ```
 
-- The first value is any opening: a `window`, `screen`, `list`, `swap` and so on. Use the one the message is about. It should be at least 300px tall.
-- `from` is the button, so light can run from it.
+- The first value is any opening: `window`, `screen`, `frame`, `swap`, `drum`, `list`, `drawers`, `pages`, `form`, `terminal`, `status`, `shutters` or `transfer`. Use the one the message is about. It should be at least 300px tall.
+- `from` is the button. Light runs from it first, so don't call `Ratkey.send` as well.
+- Keep a message under about 40 letters. It stays 2.6 seconds, or 5.2 with undo. A new one replaces the old one, whose answer is then 'gone'.
 - Prefer doing the thing and offering undo over asking first. Ask only when it cannot be undone.
 - Name the buttons after what they do: "Delete" and "Keep it", never "OK" and "Cancel".
 

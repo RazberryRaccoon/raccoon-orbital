@@ -6,6 +6,10 @@
 <title>Shelf</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=Oxanium:wght@400..800&display=swap">
 <link rel="stylesheet" href="ratkey.css">
+<style>
+/* on a phone everything is one column, so the heading goes above its form */
+@media (max-width:900px) { #new { order: 1 } }
+</style>
 </head>
 <body>
 <header data-rk="bar">
@@ -117,7 +121,7 @@ const fill = () => Ratkey.items('#shelf', games.map(([n, y]) => [n, String(y)]))
 
 Ratkey.ready(() => { fill(); Ratkey.go('#shelf', 4); tell(4); });
 $('#shelf').addEventListener('rk:pick', e => { tell(e.detail.index); Ratkey.flash('#facts'); });
-$('#play').onclick = e => { Ratkey.send(e.currentTarget, '#shelf'); Ratkey.say('#shelf', 'Opening ' + games[now][0], { from: e.currentTarget }); };
+$('#play').onclick = e => { Ratkey.say('#shelf', 'Opening ' + games[now][0], { from: e.currentTarget }); };
 $('#more').onclick = async e => {
   const from = e.currentTarget, i = await Ratkey.menu('#shelf', ['Rename', 'Copy', { label: 'Remove', danger: true }], { from });
   if (i !== 2 || !await Ratkey.ask('#shelf', { title: 'Remove this game?', text: 'The file stays on the card.', no: 'Keep it', yes: 'Remove', from })) return;

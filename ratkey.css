@@ -1,4 +1,4 @@
-/* Ratkey design language 1.0.3: type, spacing and the look of text. Use this file exactly as it is, together with ratkey.js.
+/* Ratkey design language 1.0.4: type, spacing and the look of text. Use this file exactly as it is, together with ratkey.js.
    Panels, gaps, light and shadow are drawn by ratkey.js. Nothing here should ever add a border, a shadow, a gradient or a rounded corner.
    Free to use under the MIT License, (c) 2026 Will Ratkey, https://github.com/RazberryRaccoon/ratkey-ui */
 :root{color-scheme:light;--ink:#111213;--soft:#454746;--page:#dcdcd7;--acc:#ff4b1f;--on:#160602;--accd:color-mix(in srgb,var(--acc) 80%,#fff);--acct:color-mix(in srgb,var(--acc) 66%,#000);
