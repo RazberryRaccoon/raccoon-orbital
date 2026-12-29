@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-color="orange">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ratkey parts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=Oxanium:wght@400..800&display=swap">
+<link rel="stylesheet" href="ratkey.css">
+</head>
+<body>
+<header data-rk="bar">
+  <nav><a href="#start">Start</a><a href="#plates">Plates</a><a href="#lists">Lists</a><a href="#forms">Forms</a><a href="#text">Text</a><a href="#status">Status</a><a href="#popups">Pop-ups</a><a href="#machines">Machines</a><a href="#send">Transfer</a><a href="#color">Color</a><a href="#controls">Controls</a></nav>
+  <button data-rk-theme></button>
+</header>
+
+<main>
+<!-- a title, a choice and an opening. The buttons send light to the opening, and the dots change shape when it arrives -->
+<section id="start" data-rk="hull" data-full style="--cols:5fr 7fr;--rows:1fr auto">
+  <div data-rk="group" style="--rows:1fr auto">
+    <div data-rk="plate"><h1>Every part in one place</h1><p>Open this page to see what each part looks like, then look at its code to see how it is made.</p></div>
+    <div data-rk="group" data-pick="one" aria-label="What the dots build">
+      <button data-rk="button" data-to="#hero" data-do="ship" aria-pressed="true">Ship</button>
+      <button data-rk="button" data-to="#hero" data-do="mech">Mech</button>
+      <button data-rk="button" data-to="#hero" data-do="planet">Planet</button>
+      <button data-rk="button" data-to="#hero" data-do="handheld">Handheld</button>
+    </div>
+  </div>
+  <div data-rk="window" id="hero" data-dots="ship"></div>
+  <div data-rk="decal" style="--span:2">RATKEY</div>
+</section>
+
+<!-- plates in every material -->
+<section id="plates" data-rk="hull" style="--cols:5fr 7fr">
+  <div data-rk="group" style="--rows:1fr auto">
+    <div data-rk="plate"><h2>Plates</h2><p>Press the loose plates on the right.</p>
+      <ul style="display:grid;gap:14px;margin-top:30px">
+        <li style="display:flex;gap:18px;align-items:center"><i data-rk="stripes"></i>Stopped until you act</li>
+        <li style="display:flex;gap:18px;align-items:center"><i data-rk="arrow"></i>It moves this way</li>
+        <li style="display:flex;gap:18px;align-items:center"><i data-rk="cross"></i>Panels line up here</li>
+      </ul></div>
+    <div data-rk="group" data-dir="row"><button data-rk="button">Plain</button><button data-rk="button" data-m="paint">Painted</button><button data-rk="button" data-m="dark">Dark</button></div>
+  </div>
+  <div data-rk="board" data-dots="ball" style="--h:460px"></div>
+  <div data-rk="group" style="--span:2;--cols:repeat(4,1fr)">
+    <div data-rk="plate"><h3>Ceramic</h3><p>The hull, and most of what you see.</p></div>
+    <div data-rk="glass"><h3>Black glass</h3><p>Anything that shows information.</p></div>
+    <div data-rk="metal"><h3>Bare metal</h3><p>Parts you grab or turn.</p></div>
+    <div data-rk="paint"><h3>Paint</h3><p>The one thing that matters most.</p></div>
+  </div>
+</section>
+
+<!-- the same data three ways, behind doors -->
+<section id="lists" data-rk="hull" data-full style="--cols:5fr 7fr">
+  <div data-rk="group" style="--rows:1fr auto">
+    <div data-rk="plate"><h2>Lists</h2><p>Three ways to show the same spacecraft.</p><p id="picked"></p></div>
+    <div data-rk="group" data-pick="one" aria-label="Kind of list">
+      <button data-rk="button" data-to="#ways" data-do="0" aria-pressed="true">Drum<small>Pick one of many</small></button>
+      <button data-rk="button" data-to="#ways" data-do="1">Screen<small>Scan and search</small></button>
+      <button data-rk="button" data-to="#ways" data-do="2">Drawers<small>Browse by group</small></button>
+    </div>
+  </div>
+  <div data-rk="swap" id="ways">
+    <div data-rk="drum" id="drum" data-start="4" aria-label="Spacecraft"><ul></ul></div>
+    <div data-rk="list" id="list" data-start="4" aria-label="Spacecraft"><ul></ul></div>
+    <div data-rk="drawers">
+      <details><summary>1950s <span>2</span></summary><ul class="rk-rows"><li>Sputnik 1<span>1957</span></li><li>Explorer 1<span>1958</span></li></ul></details>
+      <details open><summary>1960s <span>4</span></summary><ul class="rk-rows"><li>Vostok 1<span>1961</span></li><li>Mariner 4<span>1964</span></li><li>Luna 9<span>1966</span></li><li>Apollo 11<span>1969</span></li></ul></details>
+      <details><summary>1970s <span>3</span></summary><ul class="rk-rows"><li>Salyut 1<span>1971</span></li><li>Voyager 2<span>1977</span></li><li>Voyager 1<span>1977</span></li></ul></details>
+      <details><summary>Where it is now</summary><p>In August 2012 Voyager 1 became the first thing people have made to reach the space between the stars.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- one set of fields, two kinds of form -->
+<section id="forms" data-rk="hull" data-full style="--cols:5fr 7fr">
+  <div data-rk="group" style="--rows:1fr auto">
+    <div data-rk="plate"><h2>Forms</h2><p>This is a demo, so nothing you type leaves the page.</p></div>
+    <div data-rk="group" data-pick="one" aria-label="Kind of form">
+      <button data-rk="button" data-to="#asks" data-do="0" aria-pressed="true">Wired<small>Everything at once</small></button>
+      <button data-rk="button" data-to="#asks" data-do="1">Terminal<small>One question at a time</small></button>
+    </div>
+  </div>
+  <div data-rk="swap" id="asks">
+    <form data-rk="form">
+      <div data-field="Name" data-need="Needs a name"><input name="name" required></div>
+      <div data-field="Email"><input name="email" type="email" required></div>
+      <div data-field="About"><select name="about" required><option>Work</option><option>Games</option><option>Other</option></select></div>
+      <div data-field="Message" data-need="Needs a few words"><textarea name="message" required></textarea></div>
+      <div data-field="Send me a copy"><input name="copy" type="checkbox"></div>
+      <button>Send</button>
+    </form>
+    <form data-rk="terminal" data-done="Done. This was a demo, so nothing was sent.">
+      <div data-field="Name" data-ask="Who is this?"><input name="name" required></div>
+      <div data-field="Email" data-ask="Where should the reply go?"><input name="email" type="email" required></div>
+      <div data-field="About" data-ask="What is it about?"><select name="about" required><option>Work</option><option>Games</option><option>Other</option></select></div>
+      <div data-field="Message" data-ask="What would you like to say?"><input name="message"></div>
+    </form>
+  </div>
+</section>
+
+<!-- three ways to hold a story -->
+<section id="text" data-rk="hull" data-full style="--cols:5fr 7fr">
+  <div data-rk="group" style="--rows:1fr auto">
+    <div data-rk="plate"><h2>Text</h2><p>Long reading, one thought at a time, or open what you need.</p></div>
+    <div data-rk="group" data-pick="one" aria-label="Kind of text">
+      <button data-rk="button" data-to="#story" data-do="0" aria-pressed="true">Printed</button>
+      <button data-rk="button" data-to="#story" data-do="1">Pages</button>
+      <button data-rk="button" data-to="#story" data-do="2">Folded</button>
+    </div>
+  </div>
+  <div data-rk="swap" id="story">
+    <article data-rk="frame" style="--cols:1.75fr 1fr;--rows:1fr auto">
+      <div data-rk="plate"><h3>The long way out</h3><p>Voyager 1 left Earth on September 5, 1977. It was built to visit two planets, and it is still going.</p><p>It passed Jupiter in March 1979 and Saturn in November 1980. With its main job done, engineers kept the power on and let it coast.</p></div>
+      <div data-rk="group" style="--rows:1fr 1fr">
+        <div data-rk="plate"><h3>Its twin left first</h3><p>Voyager 2 launched on August 20, 1977.</p></div>
+        <div data-rk="plate"><h3>What it carries</h3><p>A gold-plated record with greetings in 55 languages.</p></div>
+      </div>
+      <div data-rk="paint" style="--span:2"><p class="rk-big" style="font-size:clamp(24px,2.5vw,38px)">From there, Earth was smaller than a single pixel.</p></div>
+    </article>
+    <div data-rk="pages"><p>Voyager 1 left Earth in 1977 to visit two planets.</p><p>It reached Jupiter in 1979 and Saturn in 1980. Then it kept going.</p><p>In 1990 it turned around for one last look. Earth was smaller than a single pixel.</p></div>
+    <div data-rk="drawers"><details><summary>Where it started</summary><p>Voyager 1 left Earth on September 5, 1977.</p></details><details open><summary>What it saw</summary><p>It passed Jupiter in March 1979 and Saturn in November 1980. With its main job done, engineers kept the power on and let it coast.</p></details><details><summary>The photo</summary><p>On February 14, 1990 it turned its camera around for one last look at home.</p></details></div>
+  </div>
+</section>
+
+<section id="status" data-rk="hull" data-full style="--cols:5fr 7fr">
+  <div data-rk="group" style="--rows:1fr auto">
+    <div data-rk="plate"><h2>Status</h2><p>If something glows, it is telling you something.</p></div>
+    <div data-rk="group" data-pick="one" aria-label="Status">
+      <button data-rk="button" value="send" aria-pressed="true">Send</button><button data-rk="button" value="work">Working</button><button data-rk="button" value="done">Finished</button><button data-rk="button" value="need">Needs you</button>
+    </div>
+  </div>
+  <div data-rk="status" id="rings"><strong>Sent</strong><p>One pulse, from the button to here.</p></div>
+</section>
+
+<section id="popups" data-rk="hull" data-full style="--cols:5fr 7fr">
+  <div data-rk="group" style="--rows:1fr auto">
+    <div data-rk="plate"><h2>Pop-ups</h2><p>Nothing floats above the hull.</p></div>
+    <div data-rk="group">
+      <button data-rk="button" id="bmenu">Menu<small>Things you can do</small></button>
+      <button data-rk="button" id="bask">Question<small>Stops you until you answer</small></button>
+      <button data-rk="button" id="bsay">Message<small>Tells you and leaves</small></button>
+    </div>
+  </div>
+  <div data-rk="window" id="bay" data-dots="ship"></div>
+</section>
+
+<section id="machines" data-rk="hull" style="--cols:1.06fr 1fr 1fr">
+  <div data-rk="plate" style="--span:3"><h2>Machines</h2><p>A big change gets a mechanism.</p></div>
+  <div data-rk="iris" id="iris" data-dots="planet"></div>
+  <div data-rk="shutters" id="wall" data-front="Wall"><ul><li>Air<span>Good</span></li><li>Power<span>Good</span></li><li>Doors<span>Shut</span></li><li>Lights<span>Low</span></li><li>Crew<span>4</span></li><li>Next stop<span>Luna</span></li></ul></div>
+  <div data-rk="turntable" id="table" data-lines="Dock,Bridge,Engine"></div>
+  <button data-rk="button" data-to="#iris"><strong>Iris</strong><span>Opens onto whatever is behind it.</span></button>
+  <button data-rk="button" data-to="#wall"><strong>Shutters</strong><span>Turn a wall into a screen.</span></button>
+  <button data-rk="button" data-to="#table"><strong>Turntable</strong><span>Carries the light to a new line, then lets go.</span></button>
+</section>
+
+<section id="send" data-rk="hull" style="--cols:1fr 1fr">
+  <div data-rk="plate"><h2>Transfer</h2><p>For anything that goes from here to there.</p></div>
+  <div data-rk="group" data-dir="row"><button data-rk="button" data-to="#rooms" data-do="go">Send across</button><button data-rk="button" data-to="#rooms" data-do="wait">Wait</button></div>
+  <div data-rk="transfer" id="rooms" data-dots="word:Hello" style="--span:2;--h:380px;--h-small:560px"></div>
+  <button data-rk="gate" id="gate" data-locked="Release locked|Hold to open" data-open="Released|Press to lock again" style="--span:2"></button>
+</section>
+
+<section id="color" data-rk="hull" style="--cols:7fr 5fr">
+  <div data-rk="wheel" data-to="#swatch"></div>
+  <div data-rk="group" style="--rows:1fr auto">
+    <div data-rk="plate"><h2>Color</h2><p>Each project gets one color, used for both its paint and its light.</p></div>
+    <div data-rk="paint" id="swatch" style="min-height:240px;display:grid;align-content:end"><p class="rk-big" id="cname">Orange</p></div>
+  </div>
+</section>
+
+<section id="controls" data-rk="hull" style="--cols:1fr 1fr 1fr">
+  <div data-rk="plate"><h3>Slider</h3><label data-rk="slider" data-unit="%" style="margin-top:20px">Volume <output></output><input type="range" value="60"></label><label data-rk="slider" data-unit="px">Gap <output></output><input type="range" min="2" max="11" step=".5" value="2"></label></div>
+  <div data-rk="plate"><h3>Toggle and field</h3><label data-rk="toggle" style="margin-top:14px">Sound<input type="checkbox" checked></label><label data-rk="field">Name<input value="Zarya"></label></div>
+  <div data-rk="glass"><h3>Meter</h3><p>Copying to the card</p><progress data-rk="meter" id="bar1" value="35" max="100" style="margin-top:14px"></progress><ul class="rk-rows" style="margin-top:18px"><li>Files<span>12 of 34</span></li><li>Time left<span>2 min</span></li></ul></div>
+  <div data-rk="plate" style="--span:3"><h3>A picture sits down inside its opening</h3></div>
+  <div data-rk="window" style="--span:2;--h:340px"><img alt="Test pattern" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%23cfd6da'/%3E%3Ccircle cx='400' cy='260' r='150' fill='%23758792'/%3E%3Cpath d='M0 400L260 160 520 400z' fill='%23435059'/%3E%3C/svg%3E"></div>
+  <div data-rk="screen"><h3>Screen</h3><p>Words on black glass.</p><ul class="rk-rows"><li>Signal<span>Strong</span></li><li>Distance<span>24.9 bn km</span></li></ul></div>
+</section>
+</main>
+
+<script src="ratkey.js"></script>
+<script>
+const craft = [['Sputnik 1','1957'],['Explorer 1','1958'],['Vostok 1','1961'],['Mariner 4','1964'],['Luna 9','1966'],['Apollo 11','1969'],['Salyut 1','1971'],['Voyager 2','1977'],['Voyager 1','1977'],['Giotto','1985'],['Hubble Space Telescope','1990'],['Mars Pathfinder','1996'],['Hayabusa','2003'],['New Horizons','2006'],['Curiosity','2011'],['Parker Solar Probe','2018'],['James Webb Space Telescope','2021'],['Europa Clipper','2024']];
+const $ = s => document.querySelector(s);
+for (const id of ['#drum', '#list']) {
+  $(id + ' ul').innerHTML = craft.map(c => `<li>${c[0]}<span>${c[1]}</span></li>`).join('');
+  $(id).addEventListener('rk:pick', e => $('#picked').textContent = 'Picked: ' + e.detail.value);
+}
+const words = { send: ['Sent', 'One pulse, from the button to here.'], work: ['Working', 'Light keeps moving only while something is.'], done: ['Finished', 'It worked, and it can wait.'], need: ['Needs you', 'A second color, kept only for this.'] };
+$('#status [data-pick]').addEventListener('rk:pick', async e => {
+  const k = e.detail.value;
+  await Ratkey.send(e.detail.button, '#rings');
+  Ratkey.status('#rings', k, ...words[k]);
+});
+$('#bmenu').onclick = async e => { const i = await Ratkey.menu('#bay', ['Rename', 'Copy', 'Share', { label: 'Delete', danger: true }], { from: e.currentTarget }); if (i >= 0 && i < 3) Ratkey.say('#bay', ['Name changed', 'Copied', 'Link ready to share'][i]); if (i === 3) remove(); };
+$('#bask').onclick = e => remove(e.currentTarget);
+$('#bsay').onclick = e => Ratkey.say('#bay', 'Saved', { from: e.currentTarget });
+async function remove(from) {
+  if (!await Ratkey.ask('#bay', { title: 'Delete this ship?', text: 'You can undo it for a few seconds.', no: 'Keep it', yes: 'Delete', from })) return;
+  Ratkey.dots('#bay').scatter();
+  if (await Ratkey.say('#bay', 'Ship deleted', { undo: true }) === 'undo') { Ratkey.dots('#bay').show('ship'); Ratkey.say('#bay', 'Ship is back'); }
+}
+$('#color [data-rk=wheel]').addEventListener('rk:pick', e => $('#cname').textContent = e.detail.name);
+setInterval(() => { const b = $('#bar1'); b.value = b.value >= 100 ? 5 : b.value + 13; }, 1600);
+</script>
+</body>
+</html>
