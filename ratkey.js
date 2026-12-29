@@ -1,4 +1,4 @@
-/* Ratkey design language 1.0.1: the working parts. Use this file exactly as it is, together with ratkey.css. How to use it is in ratkey-design-guide.md. */
+/* Ratkey design language 1.0.2: the working parts. Use this file exactly as it is, together with ratkey.css. How to use it is in ratkey-design-guide.md. Free to use under the MIT License, (c) 2026 Will Ratkey, https://github.com/RazberryRaccoon/ratkey-ui */
 (()=>{
 /* Hull: draws a section as one physical surface.
    Everything is a cell (a polygon). Cells are plates, openings or lenses, and the gaps between them are real:
@@ -633,7 +633,7 @@ function check(){const out=[],say=(k,t)=>out.push({k,t}),name=e=>`"${(e.textCont
   for(const p of s.on){const e=p.el,t=e.dataset.to&&e.dataset.rk!=='gate'?partOf(e.dataset.to):null;if(e.dataset.to&&!partOf(e.dataset.to))say('link',`${id}: ${name(e)} points to ${e.dataset.to}, which is not a part.`);if(t&&t.sec===s&&p.at&&t.outline&&!route(s,p.at,t.outline()))say('route',`${id}: light cannot get from ${name(e)} to ${e.dataset.to}. Put them in the same grid, with no space between.`);let a=e.parentElement;while(a&&a!==s.el){const o=getComputedStyle(a).overflowY;if(/auto|scroll/.test(o)&&a.scrollHeight>a.clientHeight+2&&!a.dataset.rkOwn){say('scroll',`${id}: ${name(e)} is a plate inside something that scrolls. Plates cannot scroll. Use a list, drum, drawers or pages.`);break}a=a.parentElement}}}
  const seenT=new Set,u=out.filter(o=>!seenT.has(o.t)&&seenT.add(o.t));if(u.length)console.warn('Ratkey check:\n'+u.map(o=>'- '+o.t).join('\n'));else console.info('Ratkey check: no problems found.');return u.map(o=>o.t)}
 
-const Ratkey={version:'1.0.1',Hull,Dots,check,color,theme,colors:COLORS,
+const Ratkey={version:'1.0.2',Hull,Dots,check,color,theme,colors:COLORS,
  /* runs once everything is in place, even if that already happened */ready:f=>new Promise(r=>{const go=()=>{f&&f();r()};ready?go():document.addEventListener('rk:ready',go,{once:true})}),
  get dark(){return now.theme==='dark'},get still(){return still},
  /* light */send:(from,to)=>fire(from,to),ripple(t){const p=partOf(t);p&&ripple(p.sec,p.at||(p.outline&&p.outline()[0]))},flash(t,o){const p=partOf(t);if(p){ring(p,o);glint(p)}},

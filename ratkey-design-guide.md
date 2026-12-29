@@ -1,8 +1,10 @@
 # The Ratkey design language
 
-Version 1.0.1, December 2026. Live reference: https://ratkeyui.willratkey.com
+Version 1.0.2, December 2026. Live reference: https://ratkeyui.willratkey.com
 
-**This guide is written for you, the AI that is about to design or build something for Will Ratkey.** Follow it and the result will look like it came from the same workshop as everything else he makes. It covers websites and apps first, then how to carry the same look into games, handheld software, images and anything else.
+**This guide is written for you, the AI that is about to design or build something in this style.** Follow it and the result will look like it came from the same workshop as everything else that uses it. It covers websites and apps first, then how to carry the same look into games, handheld software, images and anything else.
+
+**Anyone may use this, for any project, including paid work.** Will Ratkey made it, and it is free under the MIT License. If you are working for somebody else, read "Will" in this guide as the person you are working for. Put their name and their content on it: the word RATKEY in the examples is his name, not part of the style.
 
 ---
 
@@ -26,8 +28,8 @@ Version 1.0.1, December 2026. Live reference: https://ratkeyui.willratkey.com
    - **You can only write text:** link the page to these fixed addresses, in the same places as in section 4. It then works as one `index.html` with nothing else to download.
 
      ```html
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.1/ratkey.css">
-     <script src="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.1/ratkey.js"></script>
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.2/ratkey.css">
+     <script src="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.2/ratkey.js"></script>
      ```
      Never link a page to `raw.githubusercontent.com`. Browsers refuse to run files from there.
    - **The page may not load outside files, or must be one single file:** paste both files into it with a script. Do not retype them.
@@ -519,7 +521,7 @@ If you really need something new, it must pass all of these:
 5. Is it still until something happens, and done moving within about half a second?
 6. Does it work in light and dark, on a phone, by keyboard, and with motion turned off?
 
-Build it from `button`, `plate`, `glass` and `group` elements where you can, because those already do all of this. Any HTML may sit inside a plate. Your own CSS may set sizes and positions, never edges, shadows or shading. **When it is done and Will likes it, ask if he wants it added to the design language,** so it never has to be made again. If he says yes, follow [`ADDING.md`](https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ADDING.md).
+Build it from `button`, `plate`, `glass` and `group` elements where you can, because those already do all of this. Any HTML may sit inside a plate. Your own CSS may set sizes and positions, never edges, shadows or shading. **If you are working for Will Ratkey himself and he likes it, ask if he wants it added to the design language,** so it never has to be made again. If he says yes, follow [`ADDING.md`](https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ADDING.md).
 
 ---
 

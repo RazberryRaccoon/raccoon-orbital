@@ -1,10 +1,12 @@
 # Adding something new to the design language
 
-For an AI that has just made a new element with Will in one of his projects. Adding it here means it only ever gets made once.
+For an AI that has just made a new element with Will Ratkey in one of his projects. Adding it here means it only ever gets made once.
+
+**Working for somebody else?** You can't upload here, but you are free to change the files. Make their own copy of this repository (a fork) and add the element there.
 
 ## Before you start
 
-1. **Will decides.** Show him the element working first. Then ask, "Want me to add this to the design language?" One yes covers one element. It is not a yes to other changes.
+1. **Will decides.** Show him the element working first. Then ask, "Want me to add this to the design language and your site?" One yes covers one element. It is not a yes to other changes.
 2. **You need a computer signed in to GitHub as RazberryRaccoon.** `gh auth status` tells you. Without that, don't try to work around it. Give Will a short description of the element and its finished code, so he can hand both to a Claude that has access.
 3. **This repository is public.** Leave out everything about the project the element came from: names, data, pictures, anything a client would recognize. Use plain example content.
 4. **It has to pass the six questions in section 13 of the guide.**
@@ -50,9 +52,20 @@ For an AI that has just made a new element with Will in one of his projects. Add
 
 Other projects keep the copy they have. To get the new element, they download the two files again.
 
-The showcase at ratkeyui.willratkey.com is separate code. Leave it alone unless Will asks.
+## The site
+
+ratkeyui.willratkey.com is the showcase, plus `parts.html` at [/parts](https://ratkeyui.willratkey.com/parts). The parts page runs on the same `ratkey.js` as everything else, so a new element appears there without being made again. Once your changes are on GitHub, put it online and look at it:
+
+```bash
+sh site/publish.sh online
+```
+
+This needs a computer signed in to Will's Cloudflare account (`npx wrangler@latest whoami`). If it isn't, tell Will the element is in the repository but not on the site yet.
+
+The showcase itself, in `site/showcase`, is older code of its own. Leave it alone unless Will asks.
 
 ## Versions
 
+- **1.0.2** Free for anyone to use, under the MIT License. The showcase now lives here too. Nothing looks or works differently.
 - **1.0.1** How to add new elements, and full version numbers in the files.
 - **1.0.0** The first version: every part in the showcase.

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<title>Ratkey design language</title>
+<meta name="claude:search" content="An interactive showcase of a hard sci-fi interface style. Every section is a working piece of one spaceship-like hull: ceramic panels with real gaps, light that travels through the wiring, small dots that build 3D shapes, a color wheel, moving machinery, material samples, two typefaces with set jobs, and working lists, forms, text blocks, menus and pop-ups. Visitors press plates, turn the wheel, tune the gaps and compare options, in light or dark mode. Similar to a design system or brand guidelines site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&family=Oxanium:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav class="top"><div class="links"><a href="#start">Start</a><a href="#panels">Panels</a><a href="#light">Light</a><a href="#dots">Dots</a><a href="#motion">Motion</a><a href="#machines">Machines</a><a href="#color">Color</a><a href="#materials">Materials</a><a href="#fonts">Fonts</a><a href="#markings">Markings</a><a href="#lists">Lists</a><a href="#forms">Forms</a><a href="#text">Text</a><a href="#popups">Pop-ups</a></div>
+<div class="tools"><a href="parts.html">All parts</a><button id="theme" aria-label="Switch between light and dark"><i></i><span></span></button></div></nav>
+
+<main>
+<section class="sec two start" id="start">
+ <div class="copy"><h1>The Ratkey design language</h1><p>Panels, light and dots, built as one machine. Everything on this page works, so press things.</p></div>
+ <div class="picks" role="group" aria-label="What the dots build"><button data-s="ship">Ship</button><button data-s="mech">Mech</button><button data-s="planet">Planet</button><button data-s="handheld">Handheld</button></div>
+ <div class="win"><canvas class="dots" aria-hidden="true"></canvas></div>
+ <div class="mark" aria-hidden="true"></div>
+</section>
+
+<section class="sec two panels" id="panels">
+ <div class="copy"><h2>Panels</h2><p>Every surface is a plate and every line is a real gap between two of them. A window is a place where a plate was left out, so nothing ever sits on top.</p><p>Corners are always cut at the same angle, and one light shines on all of it. Press any plate.</p></div>
+ <div class="tune"><label class="sl"><span>Gap <output></output></span><input type="range" id="gap" min="2" max="11" step="0.5"></label><label class="sl"><span>Depth <output></output></span><input type="range" id="depth" min="4" max="20" step="1"></label><label class="sl"><span>Light from <output></output></span><input type="range" id="angle" min="-90" max="90" step="5"></label></div>
+ <div class="pair"><button id="reset">Reset</button><button id="copy">Copy settings</button></div>
+ <div class="board"><canvas class="dots" aria-hidden="true"></canvas></div>
+</section>
+
+<section class="sec two light" id="light">
+ <div class="copy"><h2>Light</h2><p>Light lives in the gaps. It starts at the thing you pressed, follows the wiring and stops at the thing that changed.</p><p>If something glows, it is telling you something. When there is nothing to say, it stays dark.</p></div>
+ <div class="picks" role="group" aria-label="Light signal"><button data-l="send">Send</button><button data-l="work">Working</button><button data-l="done">Finished</button><button data-l="need">Needs you</button></div>
+ <div class="rings"><div class="status" role="status"><strong></strong><p></p></div></div>
+</section>
+
+<section class="sec crew" id="dots">
+ <div class="copy"><h2>Dots</h2><p>Dots are the only living part. They do a job, settle, then breathe. Come close and they move out of your way.</p></div>
+ <form class="say"><label for="word">Give them a word</label><input id="word" maxlength="9" autocomplete="off" spellcheck="false" value="Hello"></form>
+ <div class="row" role="group" aria-label="Jobs for the dots"><button data-j="build">Build it</button><button data-j="send">Send across</button><button data-j="wait">Wait</button></div>
+ <div class="stage"><canvas class="dots" aria-hidden="true"></canvas></div>
+</section>
+
+<section class="sec two motion" id="motion">
+ <div class="copy"><h2>Motion</h2><p>A press, a spark, a build, then rest. The whole thing takes about a second, and nothing moves unless something happened.</p><p>Play it, or drag the slider to go through it by hand.</p></div>
+ <div class="picks" role="group" aria-label="Play the motion"><button data-p="1">Play</button><button data-p=".2">Play slowly</button></div>
+ <div class="win"><canvas class="dots" aria-hidden="true"></canvas></div>
+ <div class="phases"></div>
+ <div class="time"><label class="sl"><span>Time <output></output></span><input type="range" id="time" min="0" max="1200" step="5" value="1200"></label></div>
+</section>
+
+<section class="sec machines" id="machines">
+ <div class="copy"><h2>Machines</h2><p>A big change gets a mechanism. A panel never just appears. It slides, turns or folds out of the way, so you can see where it went.</p></div>
+ <div class="rigs">
+  <div class="rig" data-r="iris"><div class="bed"><canvas class="dots" aria-hidden="true"></canvas></div><button><strong>Iris</strong><span>Opens onto whatever is behind it.</span></button></div>
+  <div class="rig" data-r="slats"><div class="bed"></div><button><strong>Shutters</strong><span>Turn a wall into a screen.</span></button></div>
+  <div class="rig" data-r="table"><div class="bed"><em>Dock</em><em>Bridge</em><em>Engine</em></div><button><strong>Turntable</strong><span>Carries the light to a new line, then lets go.</span></button></div>
+ </div>
+</section>
+
+<section class="sec color" id="color">
+ <div class="wheel" role="slider" tabindex="0" aria-label="Accent color" aria-valuemin="1" aria-valuemax="6"><canvas class="dots" aria-hidden="true"></canvas></div>
+ <div class="copy"><h2>Color</h2><p>The machine stays neutral. Each project gets one color, used for both its paint and its light. Turn the wheel and the whole page changes with it.</p></div>
+ <div class="paint"><strong></strong><span></span><p></p></div>
+</section>
+
+<section class="sec materials" id="materials">
+ <div class="copy"><h2>Materials</h2><p>Four finishes under one lamp. <span class="mouse">Move your cursor over them and watch the light change.</span><span class="touch">Scroll past, or drag sideways, and watch the light change.</span></p></div>
+ <div class="four"><div><h3>Ceramic</h3><p>The hull. Matte, slightly grainy, and most of what you see.</p></div><div><h3>Black glass</h3><p>Anything that shows information. Always black, even in light mode.</p></div><div><h3>Bare metal</h3><p>Parts you grab or turn. Used in small amounts.</p></div><div><h3>Paint</h3><p>The project color, for the one thing that matters most.</p></div></div>
+</section>
+
+<section class="sec two station fonts" id="fonts">
+ <div class="copy"><h2>Fonts</h2><p>Two stock fonts with two jobs each. Both are free to use anywhere, including paid work. Press a job to see where it goes.</p></div>
+ <div class="picks" role="group" aria-label="Job"><button><b class="xb">Big and bold</b><small>Oxanium, extra bold</small></button><button><b class="hd">Headers</b><small>Kode Mono, bold</small></button><button><b class="rd">Reading</b><small>Oxanium, regular</small></button><button><b class="tm">Screens</b><small>Kode Mono, regular</small></button></div>
+ <div class="show"><div class="spec"><div class="big" aria-hidden="true">Rk 26</div><div class="head"><strong>Arrivals and departures</strong></div><div class="body"><p>Everything you actually read: paragraphs, labels and buttons. It has to stay clear at every size, from a watch to a wall.</p></div><div class="glass scr"><p>On a screen</p><p>0123456789 ABCDEF</p><p>Il1 O0 {} -> #ff4b1f</p></div></div></div>
+</section>
+
+<section class="sec two markings" id="markings">
+ <div class="copy"><h2>Markings</h2><p>Lettering is printed onto the panels, so the gaps cut through it. A marking has to mean something, or it isn't there.</p>
+ <ul><li data-g="stripes">Stripes: stopped until you act</li><li data-g="arrow">Arrow: it moves this way</li><li data-g="cross">Cross: panels line up here</li></ul></div>
+ <div class="win"><canvas class="dots" aria-hidden="true"></canvas></div>
+ <button class="gate"><strong></strong><span></span></button>
+</section>
+<section class="sec two station" id="lists">
+ <div class="copy"><h2>Lists</h2><p>Three ways to show the same 53 spacecraft. Each one suits a different job.</p></div>
+ <div class="picks" role="group" aria-label="Kind of list"><button><b>Drum</b><small>Pick one of many</small></button><button><b>Screen</b><small>Scan and search</small></button><button><b>Drawers</b><small>Browse by group</small></button></div>
+ <div class="show"><div class="view drum" role="slider" tabindex="0" aria-label="Spacecraft"></div>
+  <div class="view scan"><div class="find"><label for="find">Find</label><input id="find" autocomplete="off" spellcheck="false" maxlength="24"></div><div class="rows scr" role="listbox" tabindex="0" aria-label="Spacecraft"></div><i class="rail"></i></div>
+  <div class="view draw"></div></div>
+</section>
+
+<section class="sec two station" id="forms">
+ <div class="copy"><h2>Forms</h2><p>Two ways to ask the same questions. This is a demo, so nothing you type leaves the page.</p></div>
+ <div class="picks" role="group" aria-label="Kind of form"><button><b>Wired</b><small>Everything at once</small></button><button><b>Terminal</b><small>One question at a time</small></button></div>
+ <div class="show"><form class="view wired" novalidate autocomplete="off">
+   <div class="fr"><label for="f0">Name<em></em></label><div class="fd"><input id="f0" maxlength="60"></div></div>
+   <div class="fr"><label for="f1">Email<em></em></label><div class="fd"><input id="f1" type="email" maxlength="80"></div></div>
+   <div class="fr"><span class="lb" id="f2l">About<em></em></span><div class="fd seg" role="radiogroup" aria-labelledby="f2l"><button type="button" role="radio" aria-checked="false">Work</button><button type="button" role="radio" aria-checked="false">Games</button><button type="button" role="radio" aria-checked="false">Other</button></div></div>
+   <div class="fr tall"><label for="f3">Message<em></em></label><div class="fd"><textarea id="f3" maxlength="600"></textarea></div></div>
+   <div class="fr"><span class="lb" id="f4l">Send me a copy</span><div class="fd sw"><button type="button" role="switch" aria-checked="false" aria-labelledby="f4l"></button></div></div>
+   <button class="go"><strong>Send</strong><span></span></button></form>
+  <div class="view term scr"><div class="log" aria-live="polite"></div><form class="ask" autocomplete="off"><label for="t0"></label><div class="ln"><span class="mir" aria-hidden="true"></span><input id="t0" maxlength="80" spellcheck="false" autocapitalize="off"></div></form><div class="keys"><button type="button">Back</button><button type="button">Enter</button></div></div></div>
+</section>
+
+<section class="sec two station" id="text">
+ <div class="copy"><h2>Text</h2><p>Three ways to hold the same story, from sitting down to read to just checking one thing.</p></div>
+ <div class="picks" role="group" aria-label="Kind of text block"><button><b>Printed</b><small>Long reading</small></button><button><b>Pages</b><small>One thought at a time</small></button><button><b>Folded</b><small>Open what you need</small></button></div>
+ <div class="show"><article class="view print"><div class="main"><h3>The long way out</h3><p class="lead">Voyager 1 left Earth on September 5, 1977. It was built to visit two planets, and it is still going.</p><p>It passed Jupiter in March 1979 and Saturn in November 1980. With its main job done, engineers kept the power on and let it coast. In August 2012 it became the first thing people have made to reach the space between the stars.</p><p>On February 14, 1990 it turned its camera around for one last look at home.</p></div><div class="side"><div><strong>Its twin left first</strong><p>Voyager 2 launched on August 20, 1977, on a slower path.</p></div><div><strong>What it carries</strong><p>A gold-plated record with greetings in 55 languages.</p></div></div><p class="pull">From there, Earth was smaller than a single pixel.</p></article>
+  <div class="view pages scr"><div class="pg" aria-live="polite"></div><div class="keys"><button type="button">Back</button><button type="button">Next</button></div></div>
+  <div class="view fold"></div></div>
+</section>
+
+<section class="sec two station" id="popups">
+ <div class="copy"><h2>Pop-ups</h2><p>Nothing floats above the hull. A menu slides out of the wall, a question comes down like a door, and a message rises, then sinks again.</p></div>
+ <div class="picks" role="group" aria-label="Kind of pop-up"><button><b>Menu</b><small>Things you can do</small></button><button><b>Question</b><small>Stops you until you answer</small></button><button><b>Message</b><small>Tells you and leaves</small></button></div>
+ <div class="show"><canvas class="dots" aria-hidden="true"></canvas><div class="menu" role="menu"><button role="menuitem">Rename</button><button role="menuitem">Copy</button><button role="menuitem">Share</button><button role="menuitem">Delete</button></div><div class="quest" role="alertdialog" aria-labelledby="qh"><div><strong id="qh">Delete this ship?</strong><p>You can undo it for a few seconds.</p></div><button>Keep it</button><button>Delete</button></div><div class="note" role="status"><span></span><button>Undo</button></div></div>
+ <footer>Free to use. <a href="https://github.com/RazberryRaccoon/ratkey-ui">Get it on GitHub</a></footer>
+</section>
+</main>
+<script src="hull.js"></script><script src="dots.js"></script><script src="kit.js"></script><script src="app.js"></script><script src="machines.js"></script><script src="everyday.js"></script><script src="main.js"></script>
+</body></html>
