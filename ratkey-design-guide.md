@@ -1,6 +1,6 @@
 # The Ratkey design language
 
-Version 1.0.2, December 2026. Live reference: https://ratkeyui.willratkey.com
+Version 1.0.3, December 2026. Live reference: https://ratkeyui.willratkey.com
 
 **This guide is written for you, the AI that is about to design or build something in this style.** Follow it and the result will look like it came from the same workshop as everything else that uses it. It covers websites and apps first, then how to carry the same look into games, handheld software, images and anything else.
 
@@ -28,8 +28,8 @@ Version 1.0.2, December 2026. Live reference: https://ratkeyui.willratkey.com
    - **You can only write text:** link the page to these fixed addresses, in the same places as in section 4. It then works as one `index.html` with nothing else to download.
 
      ```html
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.2/ratkey.css">
-     <script src="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.2/ratkey.js"></script>
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.3/ratkey.css">
+     <script src="https://cdn.jsdelivr.net/gh/RazberryRaccoon/ratkey-ui@1.0.3/ratkey.js"></script>
      ```
      Never link a page to `raw.githubusercontent.com`. Browsers refuse to run files from there.
    - **The page may not load outside files, or must be one single file:** paste both files into it with a script. Do not retype them.
@@ -140,6 +140,10 @@ How it works: every element with `data-rk` becomes a real part of the hull. You 
 
 **On screens up to 900px every grid becomes one column by itself.** Rows of buttons stay in a row, or become two by two when they need the room. Only set a `-small` value when that is not good enough.
 
+**That column follows the order of your HTML,** so a heading that sits to the right of its form ends up below it. Write things in the order they should be read, or fix the order on phones with CSS `order`.
+
+**Look at widths in between too.** Three columns get tight below about 1200px. You can set `--cols` in your own stylesheet instead of in `style`, and change it there with a media query: `@media (max-width:1200px) { #kits { --cols: 3fr 2fr } }`.
+
 Spacing is already in the parts. Don't add `gap`, and don't put margins on plates. Openings do have a margin: it is the plate you see around them, and it comes from the stylesheet.
 
 **One opening per grid place.** An opening's two 45 degree cuts run right across the space around it, so any text sharing that space gets sliced. Put the text in its own plate beside, above or below.
@@ -164,11 +168,12 @@ Vary the layout from hull to hull. If two in a row have the same shape, flip or 
 | Numbers, facts, code, logs, a table | `glass` or `screen` with `rk-rows` |
 | An action | `button` |
 | Choose one of 2 to 6 | `group` with `data-pick="one"` and `button`s |
+| Tick things off: a checklist, the steps of a job | `group` with `data-pick="many"` and `button`s |
 | Choose one from a long list, slowly and nicely | `drum` |
 | Scan, search or compare a long list | `list` |
 | Browse things in groups, or questions and answers | `drawers` |
 | Long reading | plates inside a `frame` |
-| A story or steps, one thought at a time | `pages` |
+| A story told one thought at a time | `pages` |
 | A picture, video, map or 3D shape | `window` |
 | Switch between a few views in one place | `swap` |
 | Ask for several things at once | `form` |
@@ -218,13 +223,17 @@ Inside plates, use normal HTML: `h1` to `h3`, `p`, lists, links, images. Helper 
 ```html
 <button data-rk="button">Save</button>
 <button data-rk="button" data-m="paint">Send it</button>
-<button data-rk="button"><strong>Shutters</strong><span>Turn a wall into a screen.</span></button>
+<button data-rk="button"><strong>Shutters</strong><span>Turn a wall into a screen.</span></button> <!-- <small> works like <span> -->
 <a data-rk="button" href="/work">See the work</a>
 ```
 
 A button is a plate that sinks when pressed, with a small lamp touching a gap. The lamp follows the button's state: it is lit when `aria-pressed`, `aria-current`, `aria-selected`, `aria-checked` or `aria-expanded` is true, or with `data-on`. Without any of those it blinks once when pressed. `data-m` sets the material: `paint`, `dark`, `metal` or `hazard`. `data-lamp` moves the lamp: `right`, `bottom`, `top` or `none`.
 
-A choice is a group with `data-pick="one"` (or `"many"`). It looks after `aria-pressed` and fires `rk:pick`. Buttons stack by default. Add `data-dir="row"` for a row.
+**In a checklist the lamp means "done".** To show which one is next, give that button `data-m="paint"` and move it along as things get ticked off. Don't use `aria-current` for it, because that lights the same lamp.
+
+In a column of buttons the lamps sit on the right edge, so a column looks best to the left of what it works.
+
+A choice is a group with `data-pick="one"` (or `"many"`). It looks after `aria-pressed` and fires `rk:pick`. Buttons stack by default. Add `data-dir="row"` for a row. The event comes before any light sets off, so a listener can still change the button's `data-do`. With `"many"`, `e.detail.on` says whether that button is now on.
 
 ```html
 <div data-rk="group" data-pick="one" data-dir="row" aria-label="Size">
@@ -248,7 +257,7 @@ All openings get the two cut corners. Give each its own place in the grid.
 </article>
 ```
 
-- `window`: dark and deep. Holds dots (section 8) or one picture, video or map, which sits down inside it with a shadow. No loose text. Always write the `alt` text: if a picture won't load, it is shown in its place.
+- `window`: dark and deep. Holds dots (section 8) or one picture, video or map, which sits down inside it with a shadow. No loose text. Always write the `alt` text: if a picture won't load, it is shown in its place. An empty window is a mistake: give it `data-dots`, a picture, or a shape from code.
 - `screen`: black glass that holds information.
 - `frame`: an opening tiled with plates, for reading. Its corners trim the plates.
 
@@ -279,7 +288,7 @@ Views can be `window`, `screen`, `frame`, `drum`, `list`, `drawers`, `pages`, `f
 </div>
 ```
 
-- The `span` in each row is the short value on the right. Keep names under about 40 letters.
+- The `span` in each row is the short value on the right. A name and its value share one line, and together they fit about 25 letters on a phone and 35 in a `list` 460px wide. A name that is too long gets cut, so make the list wide enough for the longest one.
 - `list` has a search box. `data-find="off"` removes it, and `data-none` sets the "nothing found" text.
 - `drum` and `list` fire `rk:pick` with `{index, value, item}`. Change the rows later with `Ratkey.items('#ships', [['Luna 9','1966'], …])`.
 - `drawers` always has exactly one open.
@@ -301,7 +310,7 @@ The same rows work in both kinds, so you can offer both in a `swap`.
 
 - `form`: a line of light runs down past every answered row. When it is unbroken it reaches the button, and the button turns to paint. If something is missing, light shows where the line is broken. `data-need` is what it says there.
 - `terminal`: asks one question at a time on black glass. Add `data-ask="Who is this?"` to each row, and `data-done` to the form for the last line.
-- A `select` with up to four options becomes plates you press.
+- A `select` with up to four options becomes plates you press. With five or more it stays a normal dropdown, and its first option counts as the answer. If people have to choose, start it with `<option value="">Pick one</option>`. `data-seg` on the row keeps the plates for more than four short options.
 - Both fire `rk:submit` with `e.detail.data`. Nothing is sent anywhere unless you do it, or the form has an `action`.
 
 ```js
@@ -319,7 +328,7 @@ document.querySelector('#hello').addEventListener('rk:submit', async e => {
 <progress data-rk="meter" value="35" max="100"></progress>
 ```
 
-Listen to normal `input` and `change` events. To change one from code: `Ratkey.value('#volume', 40)`.
+Listen to normal `input` and `change` events. To change any of these from code: `Ratkey.value('#volume', 40)`.
 
 ### Text, one thought at a time
 
@@ -407,13 +416,15 @@ Before you call anything on a part as the page opens, wait for the hull: `Ratkey
 
 **Never make real work wait for light.** Start saving, loading or deleting straight away. The light is there to show it.
 
-Light needs an unbroken path of gaps, so the button and its target must be in the same grid, touching. Between hulls it travels down the left edge.
+Light needs an unbroken path of gaps, so the button and its target must be in the same grid, touching. Between hulls it travels down the left edge. As people scroll, that edge lights up as far as they have come. The library does this by itself.
 
 ### Dots
 
 Dots build things out of points in 3D. They live in `window`, `iris`, `board`, `transfer` and the middle of the `wheel`.
 
 Built in: `ship`, `mech`, `planet`, `handheld`, `gem`, `ball`, `ring`, `stars`, `heap`, `check`, and `word:Anything` (up to 9 letters).
+
+`data-dots` is the shape a window starts with. `data-count` sets how many dots it has. The library picks 420 to 2,300 by size, so ask for more, such as `data-count="2300"`, when a detailed shape looks thin. People can turn the shape by dragging it, and `data-turn="off"` stops that.
 
 ```js
 Ratkey.dots('#view').show('mech');   // also .say('Hello')  .wait()  .done()  .scatter()  .poke()
@@ -422,7 +433,7 @@ Ratkey.dots('#view').show('mech');   // also .say('Hello')  .wait()  .done()  .s
 **Make your own shape for each project.** It is the quickest way to make a page belong to its subject. Build it from boxes. The space runs from about -1 to 1, y is up, and the front faces +z.
 
 ```js
-// box(x, y, z, width, height, depth, taper, accent): taper narrows the bottom, accent = 1 uses the project color
+// box(x, y, z, width, height, depth, taper, accent): taper narrows the top (.8) or widens it (1.2), accent = 1 uses the project color
 Ratkey.shape('cartridge', {
   faces: [
     Ratkey.box(0, 0, 0, 1.1, 1.2, .16),
@@ -434,6 +445,8 @@ Ratkey.shape('cartridge', {
 // or draw something flat: white becomes white dots, red becomes the project color
 Ratkey.picture('bolt', (g, w, h) => { g.beginPath(); g.moveTo(340,20); g.lineTo(240,170); g.lineTo(320,170); g.lineTo(290,280); g.lineTo(410,120); g.lineTo(330,120); g.closePath(); g.fill(); });
 ```
+
+For a flat, angled piece, `Ratkey.face([[x,y,z], …], accent)` takes three or more corners, counterclockwise as seen from the front.
 
 Register shapes in a script placed right after `ratkey.js`. Good shapes have 4 to 20 boxes, a clear outline and one or two accent parts.
 
@@ -568,7 +581,7 @@ Build it from `button`, `plate`, `glass` and `group` elements where you can, bec
 
 Do this before showing anything. If you can open the page, look at it. If you can't, say so and ask Will to do the first step.
 
-1. Open the page with `#rk-check` on the end of the address (`index.html#rk-check`). A report lists anything cut off, sliced by a gap, too tall, over-painted or out of reach of the light. Fix all of it.
+1. Open the page with `#rk-check` on the end of the address (`index.html#rk-check`). A report lists anything cut off, left empty, sliced by a gap, too tall, over-painted or out of reach of the light. Fix all of it.
 2. Look at 1360px and 390px wide, in light and in dark. That is four pictures.
 3. Press every button. Light should leave the button, follow the gaps and arrive at something that visibly changes.
 4. Try long titles, empty lists, missing pictures and wrong answers in forms.

@@ -181,7 +181,7 @@
 
 <script src="ratkey.js"></script>
 <script>
-const craft = [['Sputnik 1','1957'],['Explorer 1','1958'],['Vostok 1','1961'],['Mariner 4','1964'],['Luna 9','1966'],['Apollo 11','1969'],['Salyut 1','1971'],['Voyager 2','1977'],['Voyager 1','1977'],['Giotto','1985'],['Hubble Space Telescope','1990'],['Mars Pathfinder','1996'],['Hayabusa','2003'],['New Horizons','2006'],['Curiosity','2011'],['Parker Solar Probe','2018'],['James Webb Space Telescope','2021'],['Europa Clipper','2024']];
+const craft = [['Sputnik 1','1957'],['Explorer 1','1958'],['Vostok 1','1961'],['Mariner 4','1964'],['Luna 9','1966'],['Apollo 11','1969'],['Salyut 1','1971'],['Voyager 2','1977'],['Voyager 1','1977'],['Giotto','1985'],['Hubble','1990'],['Mars Pathfinder','1996'],['Hayabusa','2003'],['New Horizons','2006'],['Curiosity','2011'],['Parker Solar Probe','2018'],['James Webb','2021'],['Europa Clipper','2024']];
 const $ = s => document.querySelector(s);
 for (const id of ['#drum', '#list']) {
   $(id + ' ul').innerHTML = craft.map(c => `<li>${c[0]}<span>${c[1]}</span></li>`).join('');

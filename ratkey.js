@@ -1,4 +1,4 @@
-/* Ratkey design language 1.0.2: the working parts. Use this file exactly as it is, together with ratkey.css. How to use it is in ratkey-design-guide.md. Free to use under the MIT License, (c) 2026 Will Ratkey, https://github.com/RazberryRaccoon/ratkey-ui */
+/* Ratkey design language 1.0.3: the working parts. Use this file exactly as it is, together with ratkey.css. How to use it is in ratkey-design-guide.md. Free to use under the MIT License, (c) 2026 Will Ratkey, https://github.com/RazberryRaccoon/ratkey-ui */
 (()=>{
 /* Hull: draws a section as one physical surface.
    Everything is a cell (a polygon). Cells are plates, openings or lenses, and the gaps between them are real:
@@ -228,7 +228,7 @@ class Swarm{
  become(k,o={}){if(still)return this.to(k,{now:1});const s=o.view||view(k);this.to(shape('ball',this.n),{from:o.from,speed:26,mess:3,hold:1});this.after(300+(o.from?170:0),()=>{typeof k==='string'?this.to(k,{from:[this.st.x,this.st.y],speed:14,mess:8,view:o.view}):this.to(k,{from:[this.st.x,this.st.y],speed:14})});this.by=s.yaw;this.bp=s.pitch;this.dy=0}
  wait(){this.to(shape('ring',this.n),{mess:10});this.spin=1}
  after(ms,f,keep){this.q.push({ms,f,keep})}
- kick(x,y,s=1){for(let i=0;i<this.n;i++){const dx=this.x[i]-x,dy=this.y[i]-y,d=Math.hypot(dx,dy)||1,f=s*Math.exp(-d/120)*3;this.vx[i]+=dx/d*f;this.vy[i]+=dy/d*f;this.hot[i]=Math.max(this.hot[i],Math.exp(-d/90)*s)}}
+ kick(x,y,s=1){if(still)return;for(let i=0;i<this.n;i++){const dx=this.x[i]-x,dy=this.y[i]-y,d=Math.hypot(dx,dy)||1,f=s*Math.exp(-d/120)*3;this.vx[i]+=dx/d*f;this.vy[i]+=dy/d*f;this.hot[i]=Math.max(this.hot[i],Math.exp(-d/90)*s)}}
  /* leave through a channel and carry on at the other end */
  /* go through the change by hand: t runs from 0 (first shape) to 1 (second) */
  scrub(a,b,t){this.man=true;this.mb=b;this.spin=this.ang=0;const A=shape(a,this.n),C=shape(b,this.n),u=view(a),v=view(b),e=t*t*(3-2*t),p={},q={};this.yaw=u.yaw+(v.yaw-u.yaw)*e;this.pitch=u.pitch+(v.pitch-u.pitch)*e;this.turn();
@@ -292,14 +292,18 @@ class Sec{
  constructor(el){this.el=el;this.on=[];this.watched=new WeakSet;this.ro=new ResizeObserver(()=>this.soon());secs.push(this);this.h=Hull.make(el,h=>this.plan(h));this.h.onlayout=()=>{for(const p of this.on)p.fit&&p.fit();this.sync()}}
  soon(){if(!this.q)this.q=requestAnimationFrame(()=>{this.q=0;if(this.h.W&&this.el.isConnected)this.h.layout()})}
  sync(){for(const p of this.on)p.sync&&p.sync()}
- plan(h){const c={h,sec:this,seen:new Set,cells:[{p:rect(-B,0,h.W+B,h.H),t:.12},{p:rect(-B,0,h.sx,h.H),t:.42}],wires:[],prints:[]};this.on=[];this.n=0;this.net=null;line(c,spine(h));line(c,[[h.sx,0],[h.W,0]]);line(c,[[h.sx,h.H],[h.W,h.H]]);
-  walk(this.el,c);const k=c.prints.map(p=>p.key).join('|');if(k!==this.pk){this.pk=k;h.free()}this.segs=c.wires;
+ plan(h){const was=this.on,c={h,sec:this,seen:new Set,cells:[{p:rect(-B,0,h.W+B,h.H),t:.12},{p:rect(-B,0,h.sx,h.H),t:.42}],wires:[],prints:[]};this.on=[];this.n=0;this.net=null;line(c,spine(h));line(c,[[h.sx,0],[h.W,0]]);line(c,[[h.sx,h.H],[h.W,h.H]]);
+  walk(this.el,c);
+  /* a part that is hidden or removed takes its light with it, and gets it back when it returns */
+  for(const p of was)if(!this.on.includes(p)){p.dim={};for(const k in h.glows){const n=+(/^p(\d+)_/.exec(k)||[])[1];if(n>p.id0&&n<=p.id1&&h.glows[k].to>0){p.dim[k]=h.glows[k].to;h.glow(k,null,0)}}}
+  for(const p of this.on)if(p.dim){for(const k in p.dim)h.glow(k,null,p.dim[k]);p.dim=null}
+  const k=c.prints.map(p=>p.key).join('|');if(k!==this.pk){this.pk=k;h.free()}this.segs=c.wires;
   return{cells:c.cells,wires:c.wires.slice(0,1000),print:c.prints.length?g=>c.prints.forEach(p=>{g.save();p.f(g);g.restore()}):undefined}}
  tick(dt){if(this.h.W)for(const p of this.on)p.tick&&p.tick(dt)}
 }
 const line=(c,p)=>{for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],W=c.h.W+1;if(dist(a,b)<1||(a[0]>W&&b[0]>W)||a[0]<-50)continue;const k=[a,b].map(q=>q.map(v=>Math.round(v)).join()).sort().join('|');if(!c.seen.has(k)){c.seen.add(k);c.wires.push([a,b])}}};
 const partOf=t=>{const el=$(t);if(!el)return null;const p=parts.get(el);if(p)return p;const s=el.closest('[data-rk]');return s&&s!==el?partOf(s):null};
-const part=(el,sec)=>{let p=parts.get(el);if(!p){const k=el.dataset.rk,F=kinds[k];if(!F){if(!el.rkWarn){el.rkWarn=1;console.warn(`Ratkey: there is no part called "${k}".`,el)}return null}p=F(el,sec);p.el=el;p.sec=sec;parts.set(el,p)}p.sec=sec;return p};
+const part=(el,sec)=>{let p=parts.get(el);if(!p){const k=el.dataset.rk,F=kinds[k];if(!F){if(!el.rkWarn){el.rkWarn=1;console.warn(`Ratkey: there is no part called "${k}".`,el)}return null}const id0=count;p=F(el,sec);p.id0=id0;p.id1=count;p.el=el;p.sec=sec;parts.set(el,p)}p.sec=sec;return p};
 function walk(root,c){for(const e of root.children){if(!e.dataset||e.dataset.rkOwn!=null)continue;if(e.dataset.rk==null){walk(e,c);continue}const p=part(e,c.sec);if(!p){walk(e,c);continue}const r=c.h.R(e);if(r.w<1||r.h<1)continue;const s=c.sec;s.on.push(p);if(!s.watched.has(e)){s.watched.add(e);s.ro.observe(e)}p.plan&&p.plan(c,r);if(!p.shut)walk(e,c)}}
 /* the outline a box gets on the hull. Boxes that reach an edge of the hull run past it, so no gap shows at the edge of the screen */
 const box=(c,r)=>{const{h,q}=c;if(c.reg)return clip(rect(r.l<q.l+3?q.l-2:r.l,r.t<q.t+3?q.t-2:r.t,r.r>q.r-3?q.r+2:r.r,r.b>q.b-3?q.b+2:r.b),c.reg);return rect(r.l<h.sx+3?h.sx:r.l,r.t<3?0:r.t,r.r>h.W-3?h.W+B:r.r,r.b>h.H-3?h.H:r.b)};
@@ -408,7 +412,9 @@ function shade(el,b){let s=$(':scope>.rk-shade',el);if(!s){s=own(make('i','rk-sh
 function lost(el){for(const m of $$('img',el)){if(m.rkSeen)continue;m.rkSeen=true;let d=null;const bad=()=>{m.style.visibility='hidden';if(!d){d=own(make('div','rk-lost'));el.append(d)}d.textContent=m.alt},ok=()=>{m.style.visibility='';if(d)d.remove();d=null};m.addEventListener('error',bad);m.addEventListener('load',ok);if(m.complete&&m.src&&!m.naturalWidth)bad()}}
 inners.window=(el,b)=>{const K=uid();let sw=null;const V={big:1,get dots(){return sw},plan(c){c.cells.push({k:K,p:b.reg,m:'void',l:-24})},
  fit(){if(el.dataset.dots!=null&&!sw&&el.clientWidth){sw=swarm(el,b);if(el.dataset.turn!=='off')keep(el);if(still||V.late)build(sw,el.dataset.dots)}if($('img,video,iframe,picture,object',el)){lost(el);shade(el,b)}},
- wake(){V.awake=true;if(sw)build(sw,el.dataset.dots);else V.late=true},act(v){if(sw&&v)build(sw,v);else if(sw&&sw.st)sw.kick(sw.st.x,sw.st.y,1.3)}};return V};
+ /* asked for before the window has woken up: remember it, and build it then */
+ show(s){if(!V.awake||!sw)el.dataset.dots=s;if(!sw)return V.fit();if(V.awake||still)build(sw,s)},
+ wake(){V.awake=true;if(sw)build(sw,el.dataset.dots);else V.late=true},act(v){if(v&&(sw||!$('img,video,iframe,picture,object',el)))V.show(v);else if(sw&&sw.st)sw.kick(sw.st.x,sw.st.y,1.3)}};return V};
 /* black glass. Anything that shows information */
 inners.screen=(el,b)=>({plan(c){c.cells.push({p:b.reg,m:'glass',l:-5})}});
 /* an opening filled with plates of its own. They tile it, and its cut corners trim them */
@@ -468,7 +474,7 @@ inners.form=(el,b)=>{const K=uid(),F=fieldsOf(el),go=$('button:not([data-field] 
  F.forEach((f,i)=>{const{r,e,k}=f,id=e.id||(e.id=K+'f'+i);r.classList.add('rk-fr');if(k==='long')r.classList.add('rk-tall');const lb=own(make(k==='pick'||k==='switch'?'span':'label','rk-lb',`${esc(f.name)}<em></em>`)),fd=make('div','rk-fd');lb.id=id+'l';if(lb.tagName==='LABEL')lb.htmlFor=id;f.em=$('em',lb);r.append(lb,fd);fd.append(e);
   if(k==='pick'){fd.classList.add('rk-seg');fd.setAttribute('role','radiogroup');fd.setAttribute('aria-labelledby',lb.id);e.hidden=true;f.opts=[...e.options].filter(o=>o.value!=='');if(!e.querySelector('option[selected]'))e.selectedIndex=-1;f.btn=f.opts.map((o,j)=>{const x=own(make('button','',esc(o.textContent)));x.type='button';x.setAttribute('role','radio');x.onclick=()=>choose(f,j);x.onkeydown=v=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[v.key];if(d){v.preventDefault();const n=(j+d+f.opts.length)%f.opts.length;choose(f,n);f.btn[n].focus()}};fd.append(x);return x})}
   if(k==='switch'){fd.classList.add('rk-sw');r.classList.add('rk-swr');e.hidden=true;const x=f.sw=own(make('button'));x.type='button';x.setAttribute('role','switch');x.setAttribute('aria-labelledby',lb.id);x.onclick=()=>{e.checked=!e.checked;x.setAttribute('aria-checked',e.checked);wire()};x.setAttribute('aria-checked',e.checked);f.k01=+e.checked;fd.append(x)}
-  for(const ev of['input','change'])e.addEventListener(ev,()=>{sent=false;wire()})});
+  for(const ev of['input','change'])e.addEventListener(ev,()=>{sent=false;if(f.sw)attr(f.sw,'aria-checked',e.checked);if(f.btn)paint();wire()})});
  go.className='rk-go';go.innerHTML=`<strong>${esc(word)}</strong><span></span>`;const strong=$('strong',go),hint=$('span',go);own(go);queueMicrotask(()=>{pressy(b,go,K+'go');F.forEach((f,i)=>f.btn&&f.btn.forEach((x,j)=>pressy(b,x,K+'s'+i+'_'+j)))});
  const at=f=>f.opts.findIndex(o=>o.selected),paint=()=>F.forEach((f,i)=>f.btn&&f.btn.forEach((x,j)=>{const s=j===at(f);attr(x,'aria-checked',s);x.tabIndex=s||(at(f)<0&&!j)?0:-1;b.sec&&b.h.remake(K+'s'+i+'_'+j,s?'dark':'ceramic')}));
  function choose(f,j){f.opts[j].selected=true;sent=false;paint();wire();f.e.dispatchEvent(new Event('change',{bubbles:true}))}
@@ -476,7 +482,7 @@ inners.form=(el,b)=>{const K=uid(),F=fieldsOf(el),go=$('button:not([data-field] 
  const kn=f=>{const s=b.h.R(f.sw),x=lerp(s.l+16,s.r-16,f.k01);return cut(x-15,s.cy-17,x+15,s.cy+17,{tl:7,br:7})},kg=(f,i)=>b.h.glow(K+'g'+i,()=>{const s=b.h.R(f.sw);return[[s.l+3,s.cy],[s.l+16+f.k01*(s.w-32),s.cy]]},f.e.checked?.6:0);
  function wire(quiet){if(!b.q)return;const o=F.map(f=>!lack(f)),h=b.h,all=o.every(Boolean);strong.textContent=sent?sentWord:word;F.forEach((f,i)=>{h.glow(K+'w'+i,()=>{const g=geo();return[[g.x,Math.max(g.R[i].t,b.q.t+1)],[g.x,g.R[i].b]]},o[i]?.5:0);h.set(K+'l'+i,{em:o[i]?1:0,col:null});if(o[i])f.em.textContent=''});
   if(all!==live){live=all;const f=()=>{if(!live)return;h.remake(K+'go','paint');go.classList.add('live');h.set(K+'lg',{em:1})};if(all){const g=geo();quiet?f():h.send([[g.x,b.q.t],[g.x,g.g.t]],{speed:3.2,done:f})}else{h.remake(K+'go','ceramic');go.classList.remove('live');h.set(K+'lg',{em:0})}}hint.textContent=sent?(el.dataset.again||'Press to start again'):live?'Ready':(el.dataset.hint||'Fill in the line first')}
- const reset=()=>{sent=false;for(const f of F){if(f.k==='switch')f.e.checked=false,f.sw.setAttribute('aria-checked',false);else if(f.k==='pick')f.e.selectedIndex=-1;else f.e.value=''}paint();wire()};
+ const reset=()=>{sent=false;for(const f of F){if(f.k==='switch')f.e.checked=false,f.sw.setAttribute('aria-checked',false);else if(f.k==='pick')f.e.selectedIndex=-1;else if(f.k==='select')f.e.selectedIndex=Math.max(0,[...f.e.options].findIndex(o=>o.defaultSelected));else f.e.value=''}paint();wire()};
  const submit=ev=>{ev.preventDefault();const g=geo(),bad=F.findIndex(lack),h=b.h,q=b.q;if(sent)return reset();if(bad<0){sent=true;wire();h.send([[g.x,g.g.t],[q.l,g.g.t],[q.l,q.b]],{tail:120});h.send([[g.x,g.g.t],[q.r,g.g.t]],{tail:160,speed:3.4});return deliver(el,F)}
   /* the light sets off, and stops where the line is broken */
   h.send([[g.x,q.t],[g.x,g.y[bad]]],{col:amber(),speed:3,done(){const f=F[bad];f.em.textContent=lack(f);h.set(K+'l'+bad,{em:1,col:amber()});(f.btn?f.btn[0]:f.sw||f.e).focus({preventScroll:true})}})};
@@ -631,15 +637,17 @@ function check(){const out=[],say=(k,t)=>out.push({k,t}),name=e=>`"${(e.textCont
   const w=document.createTreeWalker(s.el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.textContent.trim())continue;const e=n.parentElement;if(e.closest('[data-rk-own],[data-rk=decal],.rk-sr,[hidden],[inert]')||getComputedStyle(e).visibility==='hidden')continue;const r=document.createRange();r.selectNodeContents(n);for(const q of r.getClientRects()){const o=s.el.getBoundingClientRect(),a=[q.left-o.left+1,q.top-o.top+q.height*.22,q.right-o.left-1,q.bottom-o.top-q.height*.22];if(q.width<3)continue;if(s.segs.some(([u,v])=>{let p=[u,v],t0=0,t1=1;for(const i of[0,1]){const d=v[i]-u[i],lo=a[i],hi=a[i+2];if(Math.abs(d)<.01){if(u[i]<lo||u[i]>hi)return false}else{let x=(lo-u[i])/d,y=(hi-u[i])/d;if(x>y)[x,y]=[y,x];t0=Math.max(t0,x);t1=Math.min(t1,y);if(t0>t1)return false}}return true})){say('gap',`${id}: a gap cuts through the text ${name(e)}. Give the opening its own place in the grid, or move the text.`);break}}
    if(e.scrollWidth>e.clientWidth+2&&e.clientWidth&&/hidden|clip/.test(getComputedStyle(e).overflowX)&&getComputedStyle(e).textOverflow!=='ellipsis')say('cut',`${id}: the text ${name(e)} does not fit.`)}
   for(const p of s.on){const e=p.el,t=e.dataset.to&&e.dataset.rk!=='gate'?partOf(e.dataset.to):null;if(e.dataset.to&&!partOf(e.dataset.to))say('link',`${id}: ${name(e)} points to ${e.dataset.to}, which is not a part.`);if(t&&t.sec===s&&p.at&&t.outline&&!route(s,p.at,t.outline()))say('route',`${id}: light cannot get from ${name(e)} to ${e.dataset.to}. Put them in the same grid, with no space between.`);let a=e.parentElement;while(a&&a!==s.el){const o=getComputedStyle(a).overflowY;if(/auto|scroll/.test(o)&&a.scrollHeight>a.clientHeight+2&&!a.dataset.rkOwn){say('scroll',`${id}: ${name(e)} is a plate inside something that scrolls. Plates cannot scroll. Use a list, drum, drawers or pages.`);break}a=a.parentElement}}}
+ for(const b of $$('.rk-rowsbox'))if(b.clientWidth){const cut=$$('b',b).filter(e=>e.scrollWidth>e.clientWidth+1);if(cut.length)say('cut',`${name(b)==='""'?'A list':'The list '+JSON.stringify(b.getAttribute('aria-label')||'')} cuts off ${cut.length===1?'a name':cut.length+' names'}, such as ${name(cut[0])}. Make the list wider or the name shorter.`)}
+ for(const e of $$('[data-rk=window]'))if(e.dataset.dots==null&&![...e.children].some(k=>k.dataset.rkOwn==null))say('empty',`The window ${e.id?'#'+e.id:name(e)} is empty. Give it data-dots or a picture.`);
  const seenT=new Set,u=out.filter(o=>!seenT.has(o.t)&&seenT.add(o.t));if(u.length)console.warn('Ratkey check:\n'+u.map(o=>'- '+o.t).join('\n'));else console.info('Ratkey check: no problems found.');return u.map(o=>o.t)}
 
-const Ratkey={version:'1.0.2',Hull,Dots,check,color,theme,colors:COLORS,
+const Ratkey={version:'1.0.3',Hull,Dots,check,color,theme,colors:COLORS,
  /* runs once everything is in place, even if that already happened */ready:f=>new Promise(r=>{const go=()=>{f&&f();r()};ready?go():document.addEventListener('rk:ready',go,{once:true})}),
  get dark(){return now.theme==='dark'},get still(){return still},
  /* light */send:(from,to)=>fire(from,to),ripple(t){const p=partOf(t);p&&ripple(p.sec,p.at||(p.outline&&p.outline()[0]))},flash(t,o){const p=partOf(t);if(p){ring(p,o);glint(p)}},
- /* dots */dots(t){const v=view(t,'dots'),f=()=>v.dots;return{show:s=>f()&&build(f(),s),say:s=>f()&&build(f(),'word:'+s),wait:()=>f()&&f().wait(),done:()=>f()&&build(f(),'check'),scatter:()=>f()&&build(f(),'heap'),poke:()=>f()&&f().kick(f().st.x,f().st.y,1.4)}},
+ /* dots */dots(t){const v=view(t,'dots'),f=()=>v.dots,go=s=>v.big&&v.show?v.show(s):f()&&build(f(),s);return{show:go,say:s=>go('word:'+s),wait:()=>go('wait'),done:()=>go('check'),scatter:()=>go('heap'),poke:()=>f()&&f().kick(f().st.x,f().st.y,1.4)}},
  shape(name,m){Dots.MODEL[name]=()=>({f:m.faces.flat(),s:m.scale||1,yaw:m.yaw??-.5,pitch:m.pitch??.3})},picture(name,f){PIC[name]=f},box:(x,y,z,w,h,d,taper=1,accent=0)=>Dots.box(x,y,z,w,h,d,taper,+accent),face:(points,accent=0)=>Dots.face(points,+accent),mirror:f=>Dots.mix(f.flat()),
- /* parts */show(t,n){const p=partOf(t);p&&p.show&&p.show(n)},status(t,k,title,text){view(t,'set').set(k,title,text)},open(t,v=true){const p=view(t,'set');p.set(v)},close(t){view(t,'set').set(false)},go(t,n){view(t,'go').go(n)},items(t,a){view(t,'set').set(a.map(x=>Array.isArray(x)?[x[0],x[1]??'',x[2]??x[0]]:typeof x==='string'?[x,'',x]:[x.name,x.note??'',x.value??x.name]))},reset(t){view(t,'reset').reset()},value(t,v){const e=$(t);const i=e.matches('input')?e:$('input',e);if(i.type==='checkbox')i.checked=!!v;else i.value=v;i.dispatchEvent(new Event('change',{bubbles:true}))},
+ /* parts */show(t,n){const p=partOf(t);p&&p.show&&p.show(n)},status(t,k,title,text){view(t,'set').set(k,title,text)},open(t,v=true){const p=view(t,'set');p.set(v)},close(t){view(t,'set').set(false)},go(t,n){view(t,'go').go(n)},items(t,a){view(t,'set').set(a.map(x=>Array.isArray(x)?[x[0],x[1]??'',x[2]??x[0]]:typeof x==='string'?[x,'',x]:[x.name,x.note??'',x.value??x.name]))},reset(t){view(t,'reset').reset()},value(t,v){const e=$(t);const Q='input,select,textarea,progress',i=e.matches(Q)?e:$(Q,e);if(i.type==='checkbox')i.checked=!!v;else i.value=v;i.dispatchEvent(new Event('change',{bubbles:true}))},
  /* pop-ups */async ask(t,o={}){return(await cover(t,o.from)).ask(o)},async say(t,text,o={}){return(await cover(t,o.from)).say(text,o)},async menu(t,items,o={}){return(await cover(t,o.from)).open(items)},
  refresh(){scan();secs.forEach(s=>s.h.W&&s.h.layout())}};
 window.Ratkey=Ratkey;

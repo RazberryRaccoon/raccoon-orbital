@@ -11,7 +11,7 @@ The design language Will Ratkey uses for his apps and sites, free for anyone to 
 They want something made in this style. Anyone may use it, for any project, including paid work.
 
 1. **Read all of [`ratkey-design-guide.md`](https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ratkey-design-guide.md) before you design or write anything.** It has the rules, every part, and how to check your work.
-2. **Use [`ratkey.css`](https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ratkey.css) and [`ratkey.js`](https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ratkey.js) unmodified.** Section 1 of the guide says how to get them into a project. You don't need to read them.
+2. **Use [`ratkey.css`](https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ratkey.css) and [`ratkey.js`](https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ratkey.js) unmodified.** Section 1 of the guide says how to get them into a project. Everything you need to know about them should be in the guide.
 3. Copy from the two examples when you need working code.
 4. **Put their name and their content on it.** The word RATKEY in the examples is Will's name, not part of the style.
 5. **Working for Will himself, and made something new together?** Once he has seen it and likes it, ask if he wants it added here. [`ADDING.md`](https://raw.githubusercontent.com/RazberryRaccoon/ratkey-ui/main/ADDING.md) says how.

@@ -66,6 +66,7 @@ The showcase itself, in `site/showcase`, is older code of its own. Leave it alon
 
 ## Versions
 
+- **1.0.3** Repairs, after an AI that had never seen this built a page from the link alone. Dots no longer turn colored for good when motion is off. A shape asked for as the page opens is kept. Windows without `data-dots` can show shapes. Hidden parts take their light with them. Long names in a list no longer push the value out. Long dropdowns have an arrow. `Ratkey.value` works on every control. The check finds cut-off names and empty windows.
 - **1.0.2** Free for anyone to use, under the MIT License. The showcase now lives here too. Nothing looks or works differently.
 - **1.0.1** How to add new elements, and full version numbers in the files.
 - **1.0.0** The first version: every part in the showcase.
